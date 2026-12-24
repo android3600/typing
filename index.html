@@ -40,7 +40,7 @@ img{image-rendering:pixelated}
 <section class="scr on" id="cover">
   <div class="pic"><h1>은빛 방울의<br>기사</h1></div>
   <div class="plate">
-    <p>밤마다 책 속으로 사라지는 콩을 따라가 볼까요? 글을 따라 치면 길이 열립니다.</p>
+    <p>밤마다 책 속으로 사라지는 콩을 따라가 볼까요? 글을 따라 치면 길이 열립니다. 띄어쓰기와 문장부호는 안 쳐도 됩니다.</p>
     <div class="who" role="group" aria-label="함께할 사람"><button id="wg" aria-pressed="true"><img alt="">달님</button><button id="wm" aria-pressed="false"><img alt="">갱순</button></div>
     <button class="main" id="open">책 펼치기</button>
   </div>
@@ -163,35 +163,40 @@ let S;
 const roll=()=>rnd(C.filter(c=>c.g===(Math.random()<.7?'일반':'희귀')));
 function reset(){let a=roll(),b;do b=roll();while(b===a);
   S={j:0,done:0,line:0,walk:0,x:0,hop:0,love:0,full:{},cat:{soft:a,picky:b},meet:null,scare:0,act:[],moon:0,night:0,sc:LN[0].sc,st:0,lid:0,swap:null,dust:[],heart:0,t0:0,last:0,ms:0,over:false,got:[]};churu=0;cards=[];shards=0;$('cn').textContent=0;$('ta').value='';$('mini').classList.remove('on');$('meet').classList.remove('on');shown=-1;PQ=null;[...$('bar').querySelectorAll('b')].forEach((b,i)=>{b.className='';b.style.left=(W.findIndex(w=>w.meet===['soft','picky'][i])+need[['soft','picky'][i]])/W.length*100+'%'});$('bar').firstChild.style.width=0;paint('',0)}
-const norm=v=>v.replace(P,'').replace(/\s+/g,' ').replace(/^ /,'');
+/* 띄어쓰기는 쳐도 되고 안 쳐도 된다. 천지인 자판의 점(ㆍ)은 조합 중에만 나오므로 무시한다 */
+const norm=v=>v.replace(P,'').replace(/[\sㆍᆞᆢ‥:]+/g,'');
+/* 낱자로 풀어서, 치는 중인 글자가 앞으로 칠 글과 이어지는지 본다. 예) "이"+"ㅈ" = "잊" 은 "이 잠"의 중간 */
+const JX={ㄳ:'ㄱㅅ',ㄵ:'ㄴㅈ',ㄶ:'ㄴㅎ',ㄺ:'ㄹㄱ',ㄻ:'ㄹㅁ',ㄼ:'ㄹㅂ',ㄽ:'ㄹㅅ',ㄾ:'ㄹㅌ',ㄿ:'ㄹㅍ',ㅀ:'ㄹㅎ',ㅄ:'ㅂㅅ'},J1=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],J3=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const jamo=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;if(n<0||n>11171)return JX[c]||c;const e=J3[n%28];return J1[n/588|0]+String.fromCharCode(12623+(n%588/28|0))+(JX[e]||e)}).join('');
+const ahead=(r,j)=>jamo(T.slice(j,j+r.length*2+3).filter(t=>t.c!==' ').map(t=>t.c).join('')).startsWith(jamo(r));
 /* 줄 끝 글자가 키보드 때문에 한 번 더 들어오면 건너뛴다 */
-function match(v){let i=0,j=0,dup=0;while(i<v.length&&j<T.length){if(v[i]===T[j].c){i++;j++}else if(T[j].b&&v[i]!==' ')j++;else if(j&&T[j-1].b&&i&&!dup&&v[i]===T[j-2].c){dup=1;i++}else break;if(T[j]&&!T[j].b&&j&&!T[j-1].b)dup=0}return[i,j]}
+function match(v){let i=0,j=0,dup=0;for(;;){while(j<T.length&&T[j].c===' ')j++;if(i>=v.length||j>=T.length)break;if(v[i]===T[j].c){i++;j++;dup=0}else if(j&&T[j-1].b&&!dup&&v[i]===T[j-2].c){dup=1;i++}else break}return[i,j]}
 let slow=0,fix=0,shown=-1,lk=0;
 function onType(){if(S.over)return;const now=Date.now();if(!S.t0)S.t0=now;else if(now-S.last<5000)S.ms+=now-S.last;S.last=now;
   const v=norm($('ta').value),[i,j]=match(v),rest=v.length-i;
   if(j>S.j){S.j=j;while(S.done<W.length&&W[S.done].end<S.j)word(W[S.done++])}
   let ln=S.line;while(ln<LN.length-1&&S.j>=LN[ln].e)ln++;S.line=ln;
-  const st=LN[ln].s,bad=rest>1||(rest===1&&v[i]===' ');
+  const st=LN[ln].s,ok=ahead(v.slice(i),j),bad=rest>1&&!ok&&!ahead(v.slice(i,-1),j);
   clearTimeout(slow);clearTimeout(fix);
   paint(v.slice(i),j,bad&&j>=st);
   if(bad&&j>=st){if(!S.bad){S.bad=true;S.scare=1;const q=$('cur');q.classList.remove('no');q.offsetWidth;q.classList.add('no');tone(180,0,.12,.06,'square')}}else S.bad=false;
-  if(rest===1&&!bad&&j>=st)slow=setTimeout(()=>paint(v.slice(i),j,true),1100);
+  if(rest&&!ok&&!bad&&j>=st)slow=setTimeout(()=>paint(v.slice(i),j,true),1800);
   if(j<st-1)fix=setTimeout(mend,500);
   if(S.j>=T.length)finish()}
 /* 앞줄까지 지웠을 때만 되살린다. 글자를 조합하는 중에는 입력칸을 절대 건드리지 않는다 */
 let comp=false;const mend=()=>{if(comp){fix=setTimeout(mend,300);return}$('ta').value=T.slice(0,LN[S.line].s).map(t=>t.c).join('');onType()};
 const esc=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function paint(rest,j,bad){const n=S.line,L=LN[n],k=Math.max(0,j-L.s);let q=0,h='',used=0;const wrong=[...rest];
+function paint(rest,j,bad){const n=S.line,L=LN[n],k=Math.max(0,j-L.s);let kn=k;while(kn&&T[L.s+kn-1].c===' ')kn--;let q=0,h='',used=0;const wrong=[...rest];
   [...L.raw].forEach((c,p)=>{const typ=c!==' '?!/[.,?!"'“”‘’…~·]/.test(c):true;
     if(!typ){h+=`<span class="${(q?q<=k:k>0)&&!(q===k&&rest)?'t':''}">${esc(c)}</span>`;return}
-    if(q<k)h+=`<span class="t${q===k-1&&k>lk&&c!==' '?' n':''}">${c}</span>`;
+    if(q<k)h+=`<span class="t${q===kn-1&&k>lk?' n':''}">${c}</span>`;
     else if(q===k&&!rest)h+=`<span class="c">${c}</span>`;
     else if(j>=L.s&&used<wrong.length&&q>=k){const w=wrong[used++];h+=bad?`<span class="x">${w===' '?(c===' '?' ':c):esc(w)}</span>`:`<span class="p">${esc(w)}</span>`}
     else h+=`<span class="${q===k?'c':''}">${c}</span>`;q++});
   $('cur').innerHTML=h;lk=k;if(shown!==n){shown=n;lk=0;scene(L.sc);const l=$('lines');if(n){l.classList.remove('up');l.offsetWidth;l.classList.add('up')}}$('prev').textContent=n?LN[n-1].raw:'';$('next').textContent=LN[n+1]?LN[n+1].raw:'';$('tip').textContent=bad?'빨간 글자를 지우고 다시 쳐 주세요':''}
 
 function word(w){tick();S.hop=1;S.dust.push({x:S.x,t:0});$('bar').firstChild.style.width=S.done/W.length*100+'%';
-  requestAnimationFrame(()=>{const e=$('cur').querySelectorAll('.t'),l=e[e.length-1];if(l){const b=box(l);burst(b.x,b.y-8,w.tag?14:5,{up:1,v:w.tag?190:110,w:30,c:w.tag?['#ffd25e','#cf3a57','#fff3c4']:['#ffd25e','#b9b0d6']})}});
+  requestAnimationFrame(()=>{const e=[...$('cur').querySelectorAll('.t')].filter(q=>q.textContent.trim()),l=e[e.length-1];if(l){const b=box(l);burst(b.x,b.y-8,w.tag?14:5,{up:1,v:w.tag?190:110,w:30,c:w.tag?['#ffd25e','#cf3a57','#fff3c4']:['#ffd25e','#b9b0d6']})}});
   if(w.meet){if(S.meet!==w.meet){S.meet=w.meet;S.love=0;S.walk=at[w.meet];meetOn()}S.love++;if($('mg').textContent==='?'&&LN[w.line].sc.fx!=='eyes')meetOn();if(w.tag==='츄르')S.love=need[w.meet];hearts();const p=spot(S.meet);burst(p.x,p.y,1,{up:1,v:60,g:-30,l:1.1,s:'heart',c:['#cf3a57']})}
   else{if(S.meet){S.meet=null;$('meet').classList.remove('on')}S.walk+=SP}
   if(w.tag)act(w.tag)}
