@@ -76,7 +76,7 @@ button.main{transition:transform .08s,box-shadow .08s}button.main:active{transfo
 #bl .now .b>img{animation:peek 2.6s steps(2) infinite}@keyframes peek{0%,82%{transform:none}88%{transform:translateY(-5px)}}
 </style>
 <section class="scr" id="home">
-  <div id="hs"><canvas id="hm" role="img" aria-label="고양이들이 노는 서재"></canvas><h1 id="ht"></h1><button id="hw"></button><button id="lo" hidden>나가기</button><span id="hb" role="status"></span></div>
+  <div id="hs"><canvas id="hm" role="img" aria-label="고양이들이 노는 서재"></canvas><h1 id="ht"></h1><button id="hw"></button><span id="hb" role="status"></span></div>
   <div id="hc"><button id="hn"></button><div id="hx"></div><div id="hm2" hidden></div></div>
 </section>
 <section class="scr" id="shop"><header><h1>상점</h1><p>아기 코인은 어떤 책에나 써요</p></header><div class="aw" aria-hidden="true"></div><div class="wl" id="sw"></div><ul id="sl"></ul></section>
@@ -113,7 +113,7 @@ button.main{transition:transform .08s,box-shadow .08s}button.main:active{transfo
 <div id="ex" role="dialog" aria-modal="true" aria-label="확인"><div><img alt="" id="xi"><b id="xn"></b><p id="xt"></p><button class="main" id="xg"></button><button class="sub" id="xc">닫기</button></div></div>
 <style>
 #login,#wait{background:var(--night);color:#fff;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}#login h1{margin:0;font-weight:400;font-size:26px}
-#lc4{display:flex;gap:10px;align-items:flex-end;border-bottom:3px solid #6b5da0;padding:0 14px}#lc4 img,#wait img{height:66px;display:block;animation:bob 1.2s steps(2) infinite;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 -3px #fff)}
+#lc4{display:flex;gap:10px;align-items:flex-end;border-bottom:3px solid #6b5da0;padding:0 14px}#lc4 img,#wait img{max-height:66px;display:block;animation:bob 1.2s steps(2) infinite;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 -3px #fff)}
 #ld{display:flex;gap:16px}#ld i{width:20px;height:20px;box-shadow:inset 0 0 0 3px #7f7799}#ld i.f{background:var(--moon);box-shadow:none}#ld.no{animation:no .3s}#lg{margin:0;min-height:24px;font-size:15px;color:#cfcae0}
 #lk{display:grid;grid-template-columns:repeat(3,76px);gap:10px}#lk button{height:58px;background:#3b3456;color:#fff;font-size:24px;box-shadow:0 4px 0 var(--deep)}#lk button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep);background:var(--moon);color:var(--ink)}#login.w #lk{opacity:.45}
 #nof{position:absolute;z-index:12;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translateX(-50%);background:var(--rose);color:#fff;font-size:12px;padding:4px 12px;display:none;white-space:nowrap}#nof.on{display:block}
@@ -399,6 +399,44 @@ function nmFog(t,lv,o={}){const T=calm?0:t,h=(GY+6)*lv;for(let L=0;L<4;L++){cons
 function nmTag(x,y,o={}){x=Math.round(x);y=Math.round(y);const w=o.w||12;if(o.glow){g.fillStyle='rgba(255,210,94,.28)';g.fillRect(x-3,y-3,w+6,13)}R(x+w/2,y-3,1,3,INK);R(x-1,y-1,w+2,9,INK);R(x,y,w,7,o.glow?'#fff3c4':'#fff');if(!o.blank){R(x+2,y+2,w-4,1,o.glow?'#c9942a':'#8d81b5');R(x+2,y+4,w-7,1,o.glow?'#c9942a':'#8d81b5')}}
 /* 네 줄 공책. on: 줄마다 또렷함 0~1 넷 */
 function nmNote(x,y,on=[0,0,0,0]){x=Math.round(x);y=Math.round(y);R(x-1,y-1,30,24,INK);R(x,y,28,22,'#fff');R(x+13,y,2,22,'#cbc3e3');R(x,y+21,28,1,'#cf3a57');on.forEach((v,i)=>{const a=x+(i%2?17:3),b=y+4+(i>1?9:0);R(a,b+4,9,1,'#d8d1eb');if(v>0){g.globalAlpha=v;R(a,b,7,1,'#8b93ab');R(a+1,b+2,8,1,'#c9942a');g.globalAlpha=1}})}
+
+/* 「백 년 만의 수프」 공용: 산 거인, 냄비 */
+/* 산 거인. x=가운데, w=너비, up 0(산)~1(일어섬). eye: 0 감음 1 뜸 2 웃음. mouth: 0 없음 1 벌림 */
+function spGiant(x,t,o={}){const w=o.w||92,up=o.up||0,b=calm?0:Math.sin(t*1.3)*1,H0=Math.min(GY-6,44+up*14+b),y0=GY-H0,F=Q.tree,D=Q.wall;x=Math.round(x);
+  for(let y=0;y<H0;y++){const k=y/H0,hw=w/2*(.34+.66*Math.pow(k,.75-up*.25))+Math.sin(y*.7)*1.2;R(x-hw,y0+y,hw*2,1,F);if(k>.3)R(x+hw*.35,y0+y,hw*.6,1,D)}
+  for(let i=0;i<7;i++){const q=x-w*.17+i*w*.055,h=6+i*5%4;for(let j=0;j<h;j++)R(q-(j>>1),y0-3+j,1+j-(j&1),1,Q.gnd)}
+  for(let i=0;i<9;i++)R(x-w*.16+i*w*.037,y0-1,w*.04,2+i%3,'#fff');
+  const ey=y0+H0*.36,e=o.eye??0;for(const s of[-1,1]){const q=x+s*w*.12;if(e===1){R(q-3,ey-2,6,5,'#fff');R(q-1,ey-1,3,3,INK)}else if(e===2){R(q-3,ey+1,2,1,INK);R(q-1,ey,2,1,INK);R(q+1,ey+1,2,1,INK)}else R(q-3,ey+1,6,1,INK)}
+  R(x-2,ey+5,5,4,D);const my=ey+13;if(o.mouth){const m=5+(calm?0:Math.abs(Math.sin(t*3))*2);R(x-9,my-1,18,m+2,INK);R(x-8,my,16,m,'#8c3a55')}else if(e===2){R(x-7,my,3,1,INK);R(x-4,my+1,8,1,INK);R(x+4,my,3,1,INK)}else R(x-6,my,12,1,INK);
+  return{x,y0,ey,my,top:y0}}
+/* 큰 솥. x=왼쪽, y=바닥 줄. fire 불, steam 김, lv 국물 */
+function spPot(x,y,t,o={}){const w=o.w||30,h=Math.round(w*.6);x=Math.round(x);y=Math.round(y);if(o.fire)for(let i=0;i<w-8;i+=4){const f=(calm?1:(t*9+i|0)%3);R(x+4+i,y-3-f,3,4+f,'#f2903c');R(x+5+i,y-2-(f>>1),1,3,'#ffd25e')}
+  y-=o.fire?4:0;R(x-2,y-h,w+4,3,INK);for(let j=0;j<h-3;j++){const c=j>h-8?(j-(h-8))*1.4:0;R(x+c-1,y-h+3+j,w-2*c+2,1,INK);R(x+c,y-h+3+j,w-2*c,1,j<2?'#7f7799':'#57506f');R(x+c+2,y-h+3+j,2,1,'#8d86a8')}R(x-1,y-h+1,w+2,1,o.lv===0?'#3b3456':'#f0b45e');
+  if(o.steam&&!calm)for(let i=0;i<4;i++){const k=(t*.45+i/4)%1;R(x+4+i*(w-8)/3+Math.sin(t*2+i+k*5)*2,y-h-3-k*18,2,3,`rgba(255,255,255,${.75*(1-k)})`)}}
+
+/* 「거짓말로 쌓은 성벽」 공용: 돌 하나, 거대한 성벽, 쿵 */
+/* 돌. txt가 있으면 글씨 무늬, big이면 크게, melt 0~1 녹음, glow 노란 테 */
+function wlStone(x,y,w,h,o={}){x=Math.round(x);y=Math.round(y);const m=o.melt||0;if(o.glow){g.fillStyle='rgba(255,210,94,.3)';g.fillRect(x-3,y-3,w+6,h+6)}for(let j=0;j<h;j++)for(let i=0;i<w;i+=2){if(((i*7+j*13)%17)/17<m)continue;const e=j===0||j===h-1||i===0||i>=w-2;R(x+i,y+j,2,1,e?INK:j===1?Q.star:o.c||Q.wall)}
+  if(o.txt&&m<.6)for(let r=0;r<(h>12?2:1);r++)for(let i=0,q=x+4;q<x+w-6&&i<9;i++){const a=2+(i*5+r*3+x)%4;R(q,y+h/2-(h>12?3:1)+r*5,Math.min(a,x+w-5-q),2,o.glow?'#c9942a':Q.wl2);q+=a+2}}
+/* 하늘까지 솟은 벽. x에서 오른쪽(dir=1) 끝까지. gap 0~1: 위에서부터 사라진 정도 */
+function wlWall(x,o={}){const gap=o.gap||0;for(let r=0;r*8<GY+8;r++){const y=GY-8-r*8;for(let i=-1;i*16<VW-x+16;i++){const q=x+i*16+(r%2)*8;if(q<x-8||q>VW)continue;if(((i*31+r*17)%23+23)%23/23<gap*1.15-(1-r*8/GY)*.15)continue;R(q,y,16,8,INK);R(q+1,y+1,14,6,(i+r)%3?Q.wall:Q.tree);R(q+1,y+1,14,1,Q.peb)}}}
+/* 쿵: 위에서 돌이 떨어져 얹힌다. k 0~1 */
+function wlThud(x,y,k){const e=k<.6?k/.6:1;wlStone(x,y-30*(1-e*e),16,8);if(k>=.6&&k<.95)for(let i=0;i<5;i++)R(x-4+i*6,y+8-(k-.6)*14,2,2,'#fff')}
+
+/* 「열두 번째 종」 공용: 하늘고래, 종, 별 목걸이 */
+/* 하늘고래. x,y=몸 가운데, s=크기(1이 너비 72쯤), lt 빛 0~1, eye 0 감음 1 뜸 2 웃음, tilt 기울기 */
+function whWhale(x,y,t,o={}){const s=o.s||1,lt=o.lt??1,T=calm?0:t,W=36*s,H=13*s,mix2=(a,b)=>`rgb(${[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*lt)).join()})`,B=mix2([92,86,122],[104,150,214]),D=mix2([74,68,100],[74,112,178]),L=mix2([150,146,172],[232,242,255]),wob=Math.sin(T*1.2)*2*s;x=Math.round(x);y=Math.round(y+wob);
+  g.save();g.translate(x,y);if(o.tilt)g.rotate(o.tilt);if(o.flip)g.scale(-1,1);if(lt>.05)for(let r=3;r>0;r--){g.fillStyle=`rgba(170,205,255,${.07*lt})`;g.beginPath();g.ellipse(0,0,W+r*5,H+r*5,0,0,7);g.fill()}
+  const P=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
+  const tl=Math.sin(T*2)*3*s;for(let i=0;i<14*s;i++){const q=W*.82+i,h=(5-i*.22/s)*s+1;P(q,-h/2+tl*i/(14*s)-i*.35,1,h,B)}for(const d of[-1,1])for(let i=0;i<9*s;i++)P(W*.82+13*s+i*.8,tl-5*s+d*i*.75-1,2*s,3*s,B);
+  for(let i=-W;i<=W;i++){const k=i/W,h=H*Math.sqrt(1-k*k)*(k<0?1:1-.25*k);P(i,-h-1,1,2*h+2,INK)}for(let i=-W+1;i<W;i++){const k=i/W,h=H*Math.sqrt(1-k*k)*(k<0?1:1-.25*k);P(i,-h,1,2*h,B);if(k<.55)P(i,h*.28,1,h*.72,L)}for(let i=0;i<6;i++)P(-W*.72+i*W*.2,H*.45+(i%2),W*.1,1,D);
+  const fy=Math.sin(T*1.7)*2*s;for(let i=0;i<10*s;i++)P(-W*.1+i,H*.45+i*.55+fy*i/(10*s),5*s*(1-i/(12*s)),2,D);
+  const e=o.eye??1,ex=-W*.62,ey=-H*.05;if(e===1){P(ex-1,ey-2,5*s,5*s,'#fff');P(ex+s*.5,ey-1,2.5*s,3*s,INK)}else if(e===2){P(ex-2,ey+1,2,1,INK);P(ex,ey,3,1,INK);P(ex+3,ey+1,2,1,INK)}else P(ex-2,ey+1,6*s,1,INK);P(-W*.93,H*.25,W*.3,1,INK);
+  for(let i=0;i<9;i++)if(lt>i/10)P(-W*.4+i*W*.13,-H*.55+(i*5%7)*s,1+(calm||(t*2+i)%3>.5?1:0),1,'#fff3c4');g.restore()}
+/* 큰 종. x=가운데, y=위. sw 흔들림(-1~1) */
+function whBell(x,y,sw=0,o={}){const n=o.n||1.6;BL.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='.')return;const dx=sw*j*.35*n;R(x-6*n+i*n+dx,y+j*n,n+.6,n+.6,{K:INK,W:'#fff3c4',S:'#ffd25e',D:'#c9942a'}[c])}));R(x-1,y-6,2,6,INK)}
+/* 목에 건 별 */
+const whStar=(x,y,t,b=1)=>{if(b){g.fillStyle='rgba(255,243,196,.35)';g.fillRect(Math.round(x)-2,Math.round(y)-2,5,5)}R(x,y-1,1,3,'#fff3c4');R(x-1,y,3,1,'#ffd25e')};
 
 /* 「이름 없는 기사」 1~4장: 이름이 지워지면 사물도 사라진다 */
 {
@@ -2114,7 +2152,7 @@ function loop(t){const d=Math.min(.05,(t-lt)/1000);lt=t;if($('play').classList.c
 let queue=[];const RW=[8.3,25.6,42.8,60,77.3];
 /* 도서관 */
 let fh='';
-function open1(b,n){BK=b;const d=readN(b),L=b.stages.length;top=Math.max(Math.min(d,L-1),n||0);const p=spotOf(b);load(n??(p?p.s:d>=L?0:d));chaps(sn);$('bt').textContent=b.title;$('cover').classList.toggle('moon',b===BS[0]);document.querySelector('#cover .pic').style.backgroundImage=`url(${ALL.indexOf(b)?A.bg[[0,9,10,11,8][ALL.indexOf(b)]]:A.cover})`}
+function open1(b,n){BK=b;const d=readN(b),L=b.stages.length;top=Math.max(Math.min(d,L-1),n||0);const p=spotOf(b);load(n??(p?p.s:d>=L?0:d));chaps(sn);$('bt').textContent=b.title;$('cover').classList.toggle('moon',b===BS[0]);document.querySelector('#cover .pic').style.backgroundImage=`url(${ALL.indexOf(b)?A.bg[[0,9,10,11,8,1,2,5][ALL.indexOf(b)]]:A.cover})`}
 function lib(){let last='';try{last=LS.getItem('last')}catch(e){}const dn=BS.filter(b=>readN(b)>=b.stages.length).length;$('lc').textContent=`${BS.length}권 가운데 ${dn}권 읽음`;
   $('fl').innerHTML=['',...Object.keys(A.face||{})].map(k=>`<button data-k="${k}" aria-pressed="${k===fh}" ${k?`aria-label="${k}"`:''}>${k?`<img alt="" src="${A.face[k]}">`:'전체'}</button>`).join('');[...$('fl').children].forEach(e=>e.onclick=()=>{fh=e.dataset.k;lib()});
   $('bl').innerHTML=BS.map((b,i)=>{const d=readN(b),L=b.stages.length,now=b.id===last&&d<L;const lk=!mine(b);return fh&&b.hero!==fh?'':`<li class="${lk?'lk':now?'now':''}"><button class="b" data-i="${i}"><img alt="" src="${A.cvs?.[ALL.indexOf(b)]||''}"><span><small>${b.hero}, ${b.length}, ${b.genre}</small><strong>${b.title}</strong><em>${A.intro?.[ALL.indexOf(b)]||''}</em>${lk?`<span class="pr"><img alt="" src="${CO[b.hero].coin}">상점에서 ${price(b)}개</span>`:`<span class="s">${b.stages.map((_,j)=>`<i class="${j<d?'f':''}"></i>`).join('')}<u>${d>=L?'다 읽음':now?`${d+1}장 이어 읽기`:d?`${d+1}장 읽을 차례`:'처음부터'}</u></span>`}</span></button></li>`}).join('')+`<li class="soon"><div>${[74,88,66,80,92,70].map(q=>`<i style="height:${q}px"></i>`).join('')}</div><p>다음 책을<br>쓰는 중이에요</p></li>`;
@@ -2146,11 +2184,10 @@ async function press(k){if($('login').classList.contains('w'))return;if(k==='←
   try{if(!SE)await auth('signup',{});apply(await call('typing_login',{p_code:LP},3));$('lg').textContent=`${isG?'달님':'갱순'}, 어서 와요!`;bell();const z=box($('lc4'));burst(z.x,z.y,26,{v:240,l:1.1,w:160,s:'heart',c:['#cf3a57','#ff8fa6','#ffd25e']});await nap(calm?200:900);home();drain()}
   catch(e){const no=e.message==='INVALID_ACCESS_CODE';$('lg').textContent=no?'번호가 달라요. 다시 눌러 주세요':'연결이 안 돼요. 잠시 뒤 다시 눌러 주세요';$('ld').classList.remove('no');$('ld').offsetWidth;$('ld').classList.add('no')}finally{LP='';dots();$('login').classList.remove('w')}}
 $('lk').innerHTML=['1','2','3','4','5','6','7','8','9','','0','←'].map(k=>k?`<button ${k==='←'?'aria-label="지우기"':''}>${k}</button>`:'<i></i>').join('');[...$('lk').querySelectorAll('button')].forEach(b=>b.onclick=()=>press(b.textContent));addEventListener('keydown',e=>{if(!on('login'))return;if(/^\d$/.test(e.key))press(e.key);if(e.key==='Backspace')press('←')});
-$('lc4').innerHTML=['콩','나물','탱자','유자'].map((k,i)=>`<img alt="" style="animation-delay:${i*.22}s" src="${A.hero[k][0]}">`).join('');
-async function boot(){if(!SE)return login();$('lg').textContent='';show('wait');try{await drainOnce();apply(await call('typing_state',{},4));home();drain()}catch(e){if(e.message==='LOGIN_REQUIRED')return login();$('wm2').textContent='인터넷 연결을 확인해 주세요';$('wr').hidden=false}}
+$('lc4').innerHTML=['콩','나물','아기','탱자','유자'].map((k,i)=>`<img alt="" style="animation-delay:${i*.22}s;height:${k==='아기'?51:60}px" src="${A.hero[k][0]}">`).join('');
+async function boot(){/* 다른 사람으로 들어가려면 주소 끝에 ?logout 을 붙여 연다 */if(qs.has('logout')){SE=null;DISK.set('typing-session',null);history.replaceState(null,'',location.pathname)}if(!SE)return login();$('lg').textContent='';show('wait');try{await drainOnce();apply(await call('typing_state',{},4));home();drain()}catch(e){if(e.message==='LOGIN_REQUIRED')return login();$('wm2').textContent='인터넷 연결을 확인해 주세요';$('wr').hidden=false}}
 const drainOnce=()=>WQ.length?Promise.race([drain(),nap(4000)]):null;
 $('wr').onclick=()=>{$('wr').hidden=true;$('wm2').textContent='책장을 정리하고 있어요';boot()};
-$('lo').onclick=()=>sheet(isG?A.girl[0]:A.man[0],'','92px',`${isG?'달님':'갱순'}으로 들어와 있어요`,'다른 번호로 들어가려면 나가기를 눌러 주세요.<br>기록은 그대로 저장돼 있어요.','나가기',true,async()=>{$('xg').disabled=true;await Promise.race([drain(),nap(4000)]);if(WQ.length){$('xg').disabled=false;return toast('아직 저장하는 중이에요. 잠시 뒤 다시 눌러 주세요')}$('ex').classList.remove('on');SE=null;DISK.set('typing-session',null);login()});
 const PAW='<svg viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v3H3zM6 0h2v3H6zM0 3h2v3H0zM9 3h2v3H9zM4 4h3v1h1v1h1v3H7V8H4v1H2V6h1V5h1z"/></svg>';
 function dex(){const all=Array.from({length:40},(_,i)=>byNo(i+1)||{no:i+1,g:'희귀',none:1}),cnt=k=>all.filter(c=>c.g===k&&has(c.no)).length,tot=k=>all.filter(c=>c.g===k).length,G3=['전설','희귀','일반'];$('dc').innerHTML=`${all.filter(c=>has(c.no)).length}<small> / 40</small>`;
   $('dq').innerHTML=`<img alt="" src="${A.sym.shard}">카드 조각 ${BAG.shard}개`;
@@ -2170,13 +2207,13 @@ const who=g=>{isG=g;pick(g);try{LS.setItem('me',g?'g':'m')}catch(e){}};$('wg').o
 function hsize(){const b=$('hs');HV=Math.ceil(b.clientWidth/3);HH=Math.ceil(b.clientHeight/3);hm.width=HV;hm.height=HH;hm.style.width=HV*3+'px';hm.style.height=HH*3+'px';hg.imageSmoothingEnabled=false}
 function home(fresh){if(ON&&!fresh&&Date.now()-syncT>5000)sync().then(ok=>{if(ok&&on('home'))home(true)}).catch(()=>{});const keepMob=fresh&&mob.length,me2=isG?'달님':'갱순';let last='';try{last=LS.getItem('last')}catch(e){}
   const b=BS.find(b=>b.id===last&&readN(b)<b.stages.length)||BS.find(b=>mine(b)&&readN(b)<b.stages.length)||BS[0],d=readN(b),L=b.stages.length,sp=spotOf(b),i=ALL.indexOf(b),hr2=new Date().getHours();
-  $('ht').innerHTML=`${me2}의 서재`;$('hw').hidden=ON;$('lo').hidden=!ON;$('hw').innerHTML=`<img alt="" src="${isG?A.man[0]:A.girl[0]}">${isG?'갱순':'달님'}으로 바꾸기`;$('hw').onclick=()=>{who(!isG);home()};
+  $('ht').innerHTML=`${me2}의 서재`;$('hw').hidden=ON;$('hw').innerHTML=`<img alt="" src="${isG?A.man[0]:A.girl[0]}">${isG?'갱순':'달님'}으로 바꾸기`;$('hw').onclick=()=>{who(!isG);home()};
   $('hn').innerHTML=`<img alt="" src="${A.cvs[i]}"><span><small>${d>=L?'다시 읽기':d||sp?'읽던 책':'새 책'}</small><strong>${b.title}</strong><u>${d>=L?'다시 펼치기':sp?`${sp.s+1}장 이어 치기`:d?`${d+1}장 읽기`:'읽기 시작'}</u></span>`;$('hn').onclick=()=>{open1(b);show('cover')};
   const dn=BS.filter(b=>readN(b)>=b.stages.length).length,cn=Object.values(BAG.c).filter(o=>o.n>0).length;$('hx').innerHTML=`<button><small>읽은 책</small><span>${dn}<i> / ${BS.length}</i></span></button><button><small>모은 카드</small><span>${cn}<i> / 40</i></span></button><button><small>고양이 코인</small><span>${coins()}<i>개</i></span></button>`;[lib,dex,shop].forEach((f,k)=>$('hx').children[k].onclick=()=>f());
   if(ON&&MATE){const m=MATE,b2=BS.find(b=>b.id===m.lastBook)||BS[0],r2=m.books[b2.id]||0,L2=b2.stages.length,cn2=Object.values(m.cards).filter(c=>c.n>0).length;$('hm2').hidden=false;$('hm2').innerHTML=`<img alt="" src="${isG?A.man[0]:A.girl[0]}"><span><strong>${isG?'갱순':'달님'}</strong>${b2.title}<br>${r2>=L2?'다 읽었어요':r2?`${r2}장까지 읽었어요`:'아직 읽기 전이에요'}</span><span class="n">카드<b>${cn2}</b></span>`}
   if(GIFT){const g=GIFT;GIFT=null;save('typing_seen_gifts',{});setTimeout(()=>{if(!on('home'))return;sheet(g[0].s[0],'',g[0].im.height*5+'px',`${isG?'갱순':'달님'}이 카드를 보냈어요!`,g.map(c=>`${c.a} ${c.b}`).slice(0,3).join('<br>')+(g.length>3?`<br>그리고 ${g.length-3}장 더`:''),'카드 보기',true,()=>{$('ex').classList.remove('on');look(g[0])});const z=box($('xi'));burst(z.x,z.y,26,{v:240,l:1.1,s:'heart',c:['#cf3a57','#ff8fa6','#ffd25e']})},500)}
   show('home');hsize();if(keepMob)return;const got=C.filter(c=>has(c.no)&&c.no<37).sort(()=>Math.random()-.5).slice(0,4);
-  mob=[...['콩','나물','탱자','유자'].map(k=>({im:HERO[k],nm:k,w:1})),...got.map(c=>({im:[c.im,c.im2],nm:`${c.a} ${c.b}`,w:-1}))].map((m,k,a)=>({...m,x:10+(k*37+12)%(HV-34),y:.1+((k*3+1)%a.length)/a.length*.8,go:0,dir:k%2?1:-1,t:Math.random()*4,hop:0}));mob.push({me:1,x:HV*.42,y:.42,go:0,dir:1,t:3,hop:0,nm:me2,w:1});$('hb').classList.remove('on')}
+  mob=[...['콩','나물','탱자','유자','아기'].map(k=>({im:HERO[k],nm:k,w:1})),...got.map(c=>({im:[c.im,c.im2],nm:`${c.a} ${c.b}`,w:-1}))].map((m,k,a)=>({...m,x:10+(k*37+12)%(HV-34),y:.1+((k*3+1)%a.length)/a.length*.8,go:0,dir:k%2?1:-1,t:Math.random()*4,hop:0}));mob.push({me:1,x:HV*.42,y:.42,go:0,dir:1,t:3,hop:0,nm:me2,w:1});$('hb').classList.remove('on')}
 const FLR=()=>Math.round(HH*.62);
 function room(t,d){const hh=new Date().getHours(),day=hh>=7&&hh<17,dusk=hh>=17&&hh<19,F=FLR(),c=day?{w:'#d9d0ee',w2:'#cdc2e6',s:'#bfe0f5',f:'#b7a3d4',f2:'#a691c8',sh:'#8d7cb8',lt:'#ffffff'}:dusk?{w:'#a987b8',w2:'#9c79ad',s:'#f6b7a8',f:'#8d6ba6',f2:'#7e5c98',sh:'#6b4c86',lt:'#ffe2b8'}:{w:'#5a4d88',w2:'#524580',s:'#231d40',f:'#6d5c9c',f2:'#61508f',sh:'#3f3569',lt:'#ffe9a8'};
   hr(0,0,HV,F,c.w);for(let i=0;i<HV;i+=12)hr(i,0,5,F,c.w2);hr(0,F-5,HV,5,c.sh);hr(0,F-6,HV,1,INK);
@@ -2199,7 +2236,7 @@ function room(t,d){const hh=new Date().getHours(),day=hh>=7&&hh<17,dusk=hh>=17&&
     if(m.dir*m.w<0){hg.save();hg.translate(X+im.width,0);hg.scale(-1,1);hg.drawImage(im,0,Y);hg.restore()}else hg.drawImage(im,X,Y);m.b=[X,Y,im.width,im.height]}
   if(!calm)for(let i=0;i<7;i++){const q=wrap(i*31+t*(2+i%3),HV),y=wrap(i*17-t*(1.5+i%2),F);if((t*2+i|0)%3)hr(q,y,1,1,'#ffe9a8')}
   if(hbT>0){hbT-=d;if(hbT<=0)$('hb').classList.remove('on')}}
-hm.onclick=e=>{const r=hm.getBoundingClientRect(),x=(e.clientX-r.left)/3,y=(e.clientY-r.top)/3,m=[...mob].sort((a,b)=>b.y-a.y).find(m=>m.b&&x>m.b[0]-3&&x<m.b[0]+m.b[2]+3&&y>m.b[1]-3&&y<m.b[1]+m.b[3]+3);if(!m)return;m.hop=1;m.go=0;m.t=2;bell();const say={콩:'체통을 지키게.',나물:'일단 먹고 하자!',탱자:'수상한데.',유자:'느낌이 왔어!',달님:'다들 밥은 먹었어?',갱순:'이번엔 진짜다!'}[m.nm]||m.nm,b=$('hb');b.textContent=say;b.classList.add('on');const w=b.offsetWidth/2+6;b.style.left=Math.max(w,Math.min($('hs').clientWidth-w,(m.b[0]+m.b[2]/2)*3))+'px';b.style.top=m.b[1]*3-22+'px';hbT=1.8;const a=$('app').getBoundingClientRect();burst(r.left-a.left+(m.b[0]+m.b[2]/2)*3,r.top-a.top+m.b[1]*3,7,{up:1,v:130,g:60,l:1,s:'heart',c:['#cf3a57','#ff8fa6']})};
+hm.onclick=e=>{const r=hm.getBoundingClientRect(),x=(e.clientX-r.left)/3,y=(e.clientY-r.top)/3,m=[...mob].sort((a,b)=>b.y-a.y).find(m=>m.b&&x>m.b[0]-3&&x<m.b[0]+m.b[2]+3&&y>m.b[1]-3&&y<m.b[1]+m.b[3]+3);if(!m)return;m.hop=1;m.go=0;m.t=2;bell();const say={콩:'체통을 지키게.',나물:'일단 먹고 하자!',탱자:'수상한데.',유자:'느낌이 왔어!',아기:'나도 데려가!',달님:'다들 밥은 먹었어?',갱순:'이번엔 진짜다!'}[m.nm]||m.nm,b=$('hb');b.textContent=say;b.classList.add('on');const w=b.offsetWidth/2+6;b.style.left=Math.max(w,Math.min($('hs').clientWidth-w,(m.b[0]+m.b[2]/2)*3))+'px';b.style.top=m.b[1]*3-22+'px';hbT=1.8;const a=$('app').getBoundingClientRect();burst(r.left-a.left+(m.b[0]+m.b[2]/2)*3,r.top-a.top+m.b[1]*3,7,{up:1,v:130,g:60,l:1,s:'heart',c:['#cf3a57','#ff8fa6']})};
 /* 책값: 주인공 고양이 코인 10개. 첫 책은 선물, 이미 읽던 책은 가진 책으로 친다 */
 const price=b=>b.price??(b===BS[0]?0:b.length==='장편'?80:b.length==='중편'?40:20),pay=b=>{const P=price(b),c=CO[b.hero].id,n=BAG.coin[c]||0,w=BAG.coin.baby||0,h=Math.min(n,P);return{P,c,n,w,h,y:P-h,ok:P-h<=w}},mine=b=>b===BS[0]||!!BAG.own[b.id]||!ON&&(readN(b)>0||!!spotOf(b));
 function shop(){$('sw').innerHTML=wallet();const L=BS.filter(b=>!mine(b));$('sl').innerHTML=L.map(b=>{const p=pay(b),PB=p.P,c=CO[b.hero],n=p.n,ok=p.ok;return`<li><button class="b" data-i="${BS.indexOf(b)}"><img alt="" src="${A.cvs[ALL.indexOf(b)]}"><span><strong>${b.title}</strong><em>${A.intro[ALL.indexOf(b)]}</em><span class="pr ${ok?'ok':''}"><img alt="${c.n} 코인" src="${c.coin}">${ok?`${PB}개로 사기`:`${n+p.w} / ${PB}`}</span></span></button></li>`}).join('')+`<li class="soon"><canvas id="sp" width="96" height="72" aria-hidden="true"></canvas><p>${L.length?'새 책은 완성되는 대로<br>여기에 들어와요':'책을 모두 샀어요!<br>다음 책을 쓰는 중이에요'}</p></li>`;
