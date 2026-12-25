@@ -295,7 +295,7 @@ button.main{transition:transform .08s,box-shadow .08s}button.main:active{transfo
 </style>
 <section class="scr" id="end"><h2 id="et"></h2><div class="pals" id="pals"></div><dl id="stat"></dl><button class="main" id="nx"></button><button class="sub" id="again">이 장 한 번 더 치기</button></section>
 </div>
-<script src="data.js?v=c9fdd069"></script>
+<script src="data.js?v=a4dd9df4"></script>
 <script>
 /* 소리 엔진. 파일 없이 전부 그 자리에서 만들어 낸다.
    음악: 주인공마다 주제곡 하나(음계 도수로 적음) × 장면 분위기(음계·빠르기·악기) = 장면에 맞는 편곡
@@ -697,7 +697,7 @@ const coins=()=>CN.reduce((a,c)=>a+(BAG.coin[c.id]||0),0),wallet=()=>CN.map(c=>`
 const CB={JACKPOT:'잭팟',SUPER_MATCH:'슈퍼매치',FULL_HOUSE:'풀하우스',TRIPLE:'트리플',TWO_PAIR:'투페어',ONE_PAIR:'원페어',ALL_STAR:'올스타'};
 /* 결과: r 다섯 칸, aw 코인, gifts 카드, sh 조각. DB에 연결되면 추첨은 DB가 한다 */
 async function roulette(kind,c,id){let r,name,aw,gifts=[],sh=0;if(ON){const j=await(BK.boss?call('typing_boss_spin',{p_no:BO.claim}):call('typing_spin',{p_request_id:id,p_kind:kind,p_card_no:c.no,p_book:BK.id}));r=j.reels;name=CB[j.combo];aw=j.awards;sh=j.shards;for(const g of j.cards){const o=BAG.c[g.no]=BAG.c[g.no]||{n:0},x=byNo(g.no);o.n++;if(g.result==='new'){const d=new Date();o.d=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`;o.b=BK.title}if(g.result==='shard'){BAG.shard++;shards++}if(x)gifts.push({...x,isNew:g.result==='new',sent:g.result==='gift'})}}
-  else{r=draw5();[name,aw]=judge(r);const q=BK.boss?['card',Math.random()<.2?2:1]:kind==='soft'?soft():hard();if(q&&q[0]==='shard')sh=q[1];if(q&&q[0]==='card')for(let i=0;i<q[1];i++){const x=BK.boss&&Math.random()<.7?rnd(C.filter(c=>c.g==='희귀'&&c.no!==27)):i&&!BK.boss?roll():c,y=own(x,BK.boss?'협동 보스':0);if(!y)shards++;gifts.push({...x,isNew:y})}}
+  else{r=draw5();[name,aw]=judge(r);const q=BK.boss?['card',Math.random()<.2?2:1]:kind==='soft'?soft():hard();if(q&&q[0]==='shard')sh=q[1];if(q&&q[0]==='card')for(let i=0;i<q[1];i++){const x=BK.boss&&Math.random()<.7?rnd(C.filter(c=>c.g==='희귀')):i&&!BK.boss?roll():c,y=own(x,BK.boss?'협동 보스':0);if(!y)shards++;gifts.push({...x,isNew:y})}}
   let n=0;for(const k in aw){BAG.coin[k]=(BAG.coin[k]||0)+aw[k];n+=aw[k]}S.coin+=n;BAG.shard+=sh;shards+=sh;keep();return{r,name,aw,n,gifts,sh}}
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const award=x=>Object.keys(x.aw).length===CN.length?`모두 ${Object.values(x.aw)[0]}`:Object.entries(x.aw).map(([k,n])=>`${CN.find(c=>c.id===k).n} ${n}`).join(', ');
