@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="고양이 서재">
 <meta name="description" content="소설을 따라 치며 고양이를 만나는 타자게임">
 <meta property="og:title" content="고양이 서재"><meta property="og:description" content="소설을 따라 치며 고양이를 만나요"><meta property="og:image" content="https://android3600.github.io/typing/icon-512.png"><meta property="og:type" content="website">
-<link rel="stylesheet" href="fonts.css?v=0f54a632">
+<link rel="stylesheet" href="fonts.css?v=e97a02e5">
 <style>
 :root{--ink:#2b2540;--night:#2b2540;--deep:#1f1a30;--mid:#7f7799;--pale:#e9e6f2;--moon:#ffd25e;--rose:#cf3a57;--px:Galmuri11,'Apple SD Gothic Neo',sans-serif;--story:'Gowun Batang','Apple SD Gothic Neo',serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -1923,8 +1923,11 @@ const WLIST=[
 ['mail','n','편지 가방',8,'탱자','「실로 묶인 섬들」을 건너다닌 가방',1,(K,q)=>{if(q.lay){K.m('..NNNNNNNNNNNN../..NnNNWRRWNNnN../..mmmmmmmmmmmm..',0);return K.o()}const y=Math.min(3,q.b-4);for(let i=0;i<9;i++)K.p(2+i,Math.round(i*y/8),1,1,WC.m);K.o();const x=K.w-6;K.p(x,y,6,1,WC.N);K.p(x,y+1,6,1,WC.W);K.p(x,y+1,1,1,WC.N);K.p(x+5,y+1,1,1,WC.N);K.p(x+2,y+1,2,1,WC.R);K.p(x,y+2,6,1,WC.n);K.o()}],
 ['cape','n','붉은 망토',12,'콩','「은빛 방울의 기사」의 붉은 망토',2,(K,q)=>{if(q.lay){K.m('.RRRRRRYYRRRRRR./RRDRRDRRRRDRRDRR',0);return K.o()}K.m('...RRRRYYRRRR.../.....DDYYDD.....',0);K.o()},(K,q)=>{if(q.lay)return;K.m(q.f?'..RRRRRRRRRRRR../.RDRRRRRRRRRRDR./.RDRRRRRRRRRRDR./RDRRRRRRRRRRRDR./RDRRRRRRRRRRRDR./RRRDRRRRRRRRDRR.':'..RRRRRRRRRRRR../.RDRRRRRRRRRRDR./.RDRRRRRRRRRRDR./.RDRRRRRRRRRRRDR/.RDRRRRRRRRRRRDR/.RRDRRRRRRRRDRRR',0);K.o()}],
 ['duck','n','오리 튜브',15,'아기','물이 없어도 안심이 돼요',1,(K,q)=>{const y=q.lay?0:Math.min(3,q.b-5);K.m((q.lay?'':'.YYYYYYYYYYYYYY./')+'YLLYYYYYYYYYYYYY/YYYYYYYYYYYYYYYO/.OOOOOOOOOOOOOO.',y,{cut:[6,7],dup:[5,8]});K.o()},null,(K,q)=>{const x=K.w-1,y=q.lay?-3:Math.min(3,q.b-5)-3;K.p(x,y,4,1,WC.Y);K.p(x-1,y+1,5,3,WC.Y);K.p(x+4,y+2,2,1,WC.O);K.p(x+3,y+3,2,1,WC.O);K.o();K.a(x+2,y+1,1,1,INK);K.a(x,y+1,1,1,WC.L)}],
+/* 새해 소품. 2027년 1월 1일 0시(한국 시간)부터 보인다 */
+['ram','h','양뿔 모자',0,'아기','「늦잠 잔 새해」의 양이 벗어 준 털모자',1,K=>{K.m('.....WWWWWW...../...WWWWWWWWWW.../..NNWWWWVWWWNN../.NnNNWWWWWWNNnN./NnmnNWWWWWWNnmnN/Nn.nNVVVVVVNn.nN/.NNN........NNN.',-4);K.o()},null,null,1],
+['pouch','n','복주머니',6,'나물','세뱃돈 대신 복을 가득 담았어요',1,(K,q)=>{const o={cut:[4,11],dup:[4,11]};K.m('...YYYYYYYYYY...',0);K.o();K.m(q.lay?'.......YY......./......RRRR......':'.......YY......./......RPRR....../.....RPRRRR...../.....RRRRRR...../......DDDD......',1,o);K.o();if(!q.lay)K.a(K.w/2|0,4,1,1,WC.Y)},null,null,1],
 ];
-const WMAP=Object.fromEntries(WLIST.map(([id,s,n,p,k,x,a,d,b,c])=>[id,{id,s,n,p,k,x,a,d,b,c}])),WSL={h:'머리',f:'얼굴',n:'몸'};
+const WMAP=Object.fromEntries(WLIST.map(([id,s,n,p,k,x,a,d,b,c,ny])=>[id,{id,s,n,p,k,x,a,d,b,c,ny}])),WSL={h:'머리',f:'얼굴',n:'몸'},WNY=Date.UTC(2026,11,31,15),wopen=w=>!w.ny||Date.now()>=WNY;
 /* 고양이마다 다른 머리와 목 자리. fl 그림이 왼쪽을 본다, lay 엎드려 있어서 몸이 안 보인다 */
 function wat(m,nap,W){if(m.me)return m.nm==='달님'?{hx:1,hy:1,w:14,h:12,z:'M',e:[7,11],ew:2,ey:7,nx:9,ny:9,bx:3,by:13,bz:'S',me:1}:{hx:2,hy:1,w:14,h:13,z:'M',e:[4,9],ew:2,ey:7,nx:7,ny:10,bx:3,by:14,bz:'S',man:1,me:1};
   if(m.nm==='아기'&&m.hero)return{hx:1,hy:1,w:12,h:10,z:'S',e:[3,8],ew:2,ey:5,nx:6,ny:8,bx:1,by:11,bz:'S',lay:nap};
@@ -1945,10 +1948,10 @@ function wim(m,i,nap,o,fr=0,solo){const b=nap?napIm(m):m.im[i];if(!b.width)retur
   if(F){if(q.man&&!/stache|mono/.test(F.id)&&!solo){c.fillStyle='#fff';c.fillRect(WX0+4,WY0+8,11,3)}go(F,F.d,q.hx,q.hy,q.z)}if(T)go(T,T.d,q.hx,q.hy,q.z);if(N?.c)go(N,N.c,q.bx,by,q.bz);
   const R={c:v,x:WX0,y:WY0,top:Math.min(0,r.top),foot:q.lay?Math.max(0,r.foot-H+1):0};WC2.set(key,R);return R}
 /* ---- 가진 소품과 차림 ---- */
-let WSV=!ON,WCUR={},WMATE={},WALL=WLIST.map(w=>WMAP[w[0]]),wst=0;const WORD={h:0,f:1,n:2};
+let WSV=!ON,WCUR={},WMATE={},WALL=WLIST.map(w=>WMAP[w[0]]).filter(wopen),wst=0;const WORD={h:0,f:1,n:2};
 const wmine=w=>w.p===0||!!BAG.wr?.[w.id],wof=m=>m.guest?WCUR.me:(VISIT?WMATE:WCUR)[m.k],wpend=()=>wst||WQ.some(q=>q[0]==='typing_set_wear');
 /* DB에 소품이 아직 없으면 상점과 꾸미기에 나오지 않는다 */
-function wset(o){WSV=!!o;if(!o)return;BAG.wr={};o.own.forEach(k=>BAG.wr[k]=1);WALL=o.list.map(q=>{const w=WMAP[q.id];if(w)w.p=q.price;return w}).filter(Boolean);WMATE=o.mate||{};if(!DECO&&!wpend())WCUR=o.me||{}}
+function wset(o){WSV=!!o;if(!o)return;BAG.wr={};o.own.forEach(k=>BAG.wr[k]=1);WALL=o.list.map(q=>{const w=WMAP[q.id];if(w)w.p=q.price;return w}).filter(w=>w&&wopen(w));WMATE=o.mate||{};if(!DECO&&!wpend())WCUR=o.me||{}}
 if(!ON)WCUR=DISK.get('typing-wear')||{};
 function wkeep(now){DISK.set('typing-wear',WCUR);clearTimeout(wst);const f=()=>{wst=0;if(ON&&WSV)save('typing_set_wear',{p_wear:WCUR})};now?f():wst=setTimeout(f,900)}
 /* 입히기, 벗기기. 같은 칸에 걸친 것은 바뀐다 */
@@ -2184,7 +2187,7 @@ function nytap(home){if(nyon())return nyget();nyh=1;sfx('jingle',1);if(home&&NYG
 function nyget(){sheet(A.wrap,'','124px','새해 복 많이 받으세요!','고양이들이 새해 첫날에 읽을<br>책을 선물로 보냈어요.','선물 열기',true,async()=>{
     if(ON){$('xg').disabled=true;try{apply(await call('typing_buy_book',{p_book:NYB.id}))}catch(e){$('xg').disabled=false;return toast('연결이 끊겼어요. 다시 눌러 주세요')}}else{BAG.own[NYB.id]=1;keep()}
     sfx('buy');on('home')?home(true):on('lib')&&lib();
-    sheet(A.cvs[ALL.indexOf(NYB)],'','124px',NYB.title,'늦잠 자는 새해를 깨우러 간<br>다섯 고양이의 이야기예요.','지금 읽기',true,()=>{$('ex').classList.remove('on');open1(NYB);show('cover')});
+    sheet(A.cvs[ALL.indexOf(NYB)],'','124px',NYB.title,'늦잠 자는 새해를 깨우러 간<br>다섯 고양이의 이야기예요.'+(WALL.some(w=>w.id==='ram')?'<br>양뿔 모자도 꾸미기에 들어왔어요.':''),'지금 읽기',true,()=>{$('ex').classList.remove('on');open1(NYB);show('cover')});
     const z=box($('xi'));burst(z.x,z.y,44,{v:310,l:1.3,w:110,c:['#ffd25e','#fff','#e0586e','#6282ca']});burst(z.x,z.y,8,{v:240,l:1.2,s:'star'})});sfx('jingle',2)}
 /* 화면을 켜 둔 채 새해가 되면 바로 알린다. 화면을 껐다 켰을 때도 한 번 본다 */
 const nynow=()=>{if(!nywait()||!nyon()||document.hidden)return;if(on('home')&&!DECO&&!VISIT)home();else if(on('lib'))lib()};
