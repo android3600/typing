@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="고양이 서재">
 <meta name="description" content="소설을 따라 치며 고양이를 만나는 타자게임">
 <meta property="og:title" content="고양이 서재"><meta property="og:description" content="소설을 따라 치며 고양이를 만나요"><meta property="og:image" content="https://android3600.github.io/typing/icon-512.png"><meta property="og:type" content="website">
-<link rel="stylesheet" href="fonts.css?v=c14ce4f6">
+<link rel="stylesheet" href="fonts.css?v=6800b2b8">
 <style>
 :root{--ink:#2b2540;--night:#2b2540;--deep:#1f1a30;--mid:#7f7799;--pale:#e9e6f2;--moon:#ffd25e;--rose:#cf3a57;--px:Galmuri11,'Apple SD Gothic Neo',sans-serif;--story:'Gowun Batang','Apple SD Gothic Neo',serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -2126,7 +2126,7 @@ function rthumb(cv2,id,t){const o=[hg,HV,HH];hg=cv2.getContext('2d');HV=cv2.widt
    소품 하나 = [id, 칸(h 머리 f 얼굴 n 몸), 이름, 조각 값, 입어 보는 고양이, 소개, 움직이는 그림 수, 그리기(K,q)]
    자리: x 0 이 머리 왼쪽 안쪽, y 0 이 귀 끝 줄. n 칸은 y 0 이 턱 바로 아랫줄. 모두 오른쪽을 보는 고양이에 맞춰 그리고, 왼쪽을 보는 고양이는 뒤집는다
    무늬판은 열여섯 칸(-1~14). 아기는 가운데 두 줄을 빼고, 뚱뚱한 고양이는 두 줄을 늘린다 */
-const WC={R:'#cf3a57',D:'#a82a45',P:'#ea6a80',W:'#ffffff',V:'#dcd6ea',G:'#b9b0d0',Y:'#ffd25e',O:'#e09a35',L:'#fff3c4',B:'#4a80c4',b:'#7fb2e8',d:'#2f5a96',K:INK,S:'#c9c3dc',s:'#8f86ad',N:'#b98a5a',n:'#8a5f3c',m:'#6b4630',M:'#8fc4b4',t:'#6aa394',C:'#fff6e4',p:'#f0a0ae',U:'#6d58b4',u:'#4d3d8c',g:'#6fae74',h:'#4c8a5c',T:'#a992e0'};
+const WC={R:'#cf3a57',D:'#a82a45',P:'#ea6a80',W:'#ffffff',V:'#dcd6ea',G:'#b9b0d0',Y:'#ffd25e',O:'#e09a35',L:'#fff3c4',B:'#4a80c4',b:'#7fb2e8',d:'#2f5a96',K:INK,S:'#c9c3dc',s:'#8f86ad',N:'#b98a5a',n:'#8a5f3c',m:'#6b4630',M:'#8fc4b4',t:'#6aa394',C:'#fff6e4',p:'#f0a0ae',U:'#6d58b4',u:'#4d3d8c',g:'#6fae74',h:'#4c8a5c',T:'#a992e0',o:'#c4791f'};
 const WLIST=[
 ['santa','h','산타 모자',0,'나물','메리 크리스마스! 서재가 드리는 선물',1,K=>{K.m('.....RRRRR....../....RPRRRRRR..../....RPRRRRRRRR../....RPRRRRDDRRR./....RRRRRRD..RR./....RRRRRRD.WWW./....RRRRRRD.WWWW/...RRRRRRRRDWWW./..WWWWWWWWWWWW../..VWWVWWVWWVWW..',-6);K.o()}],
 ['knit','h','고양이 귀 털모자',4,'콩','귀가 시리지 않게 귀까지 떴어요',1,K=>{K.m('......WWWW....../......WWWV....../......WVVV....../.....bbbbbb...../..b.bbbbbbbb.b../..bbbbbbbbbbbb../..bWbbbWbbbWbb../..WbWbWbWbWbWb../..bWbbbWbbbWbb../..BbBbBbBbBbBb../.BbBbBbBbBbBbBb.',-6,{cut:[4,11]});K.o()}],
@@ -2159,6 +2159,30 @@ const WLIST=[
 /* 새해 소품. 2027년 1월 1일 0시(한국 시간)부터 보인다 */
 ['ram','h','양뿔 모자',0,'아기','「늦잠 잔 새해」의 양이 벗어 준 털모자',1,K=>{K.m('.....WWWWWW...../...WWWWWWWWWW.../..NNWWWWVWWWNN../.NnNNWWWWWWNNnN./NnmnNWWWWWWNnmnN/Nn.nNVVVVVVNn.nN/.NNN........NNN.',-4);K.o()},null,null,1],
 ['pouch','n','복주머니',6,'나물','세뱃돈 대신 복을 가득 담았어요',1,(K,q)=>{const o={cut:[4,11],dup:[4,11]};K.m('...YYYYYYYYYY...',0);K.o();K.m(q.lay?'.......YY......./......RRRR......':'.......YY......./......RPRR....../.....RPRRRR...../.....RRRRRR...../......DDDD......',1,o);K.o();if(!q.lay)K.a(K.w/2|0,4,1,1,WC.Y)},null,null,1],
+/* 2026-12-25 더한 소품 스물셋. 책에서 온 것과 계절·장난 소품 */
+['gat','h','암행어사의 갓',10,'콩','「울지 않는 고을」 어사의 해진 갓',1,(K,q)=>{K.m('......KKKK....../.....KKGKKK...../.....KKGKKK...../.....KKGKKK...../.....KKKKKK...../KKKKKKKKKKKKKKKK/KKKKKKKKKKKKKKKK',-6);K.o();K.a(0,1,1,4,WC.N);K.a(q.w-1,1,1,4,WC.N)}],
+['coach','h','감독 모자',8,'탱자','「걸어서 일등」 감독이 두고 간 모자',1,K=>{K.m('......BBBBBB..../....BBBBBBBBB.../....BBBbBBBBB.../...BBBBBBBBBBddd/...dddddddddd...',-3);K.o()}],
+['beret','h','화가 베레모',6,'나물','오늘은 그림 그리는 날',1,K=>{K.m('........K......./....RRRRRRRRR.../..RRRRRRRRRRRRR./...DDDDDDDDDDD..',-3);K.o()}],
+['straw','h','밀짚모자',6,'나물','햇볕 쨍쨍한 날의 챙 넓은 모자',1,K=>{K.m('.....YYYYYY...../....YYYYYYYY..../....YnnnnnnY..../.YYYYYYYYYYYYYY./YYYYYYYYYYYYYYYY/.OOOOOOOOOOOOOO.',-4);K.o()}],
+['pumpkin','h','호박 모자',8,'유자','속을 파낸 자리에 머리가 쏙',1,K=>{K.m('.......hh......./....OOOoOOOo..../...OOoOOOoOOOo../...OOoOOOoOOOo../...OOoOOOoOOOo../....OOOoOOOo....',-5);K.o()}],
+['bunny','h','토끼 귀',6,'아기','깡충깡충, 귀가 두 쌍',1,K=>{K.m('...WW......WW.../..WpW......WpW../..WpW......WpW../..WpW......WpW../..WpW......WpW../..WWW......WWW../...W........W.../...WWWWWWWWWW...',-9);K.o()}],
+['frog','h','개구리 모자',8,'아기','개굴, 비 오는 날에도 신나요',1,K=>{K.m('...hhh....hhh.../..gWKWg..gWKWg../..gggggggggggg../.gggggggggggggg./.gggggggggggggg./.gg..........gg./.gg..........gg.',-5);K.o()}],
+['leaf','h','나뭇잎 한 장',3,'탱자','가을이 머리 위에 내려앉았어요',2,(K,q)=>{const d=q.f?1:0;K.m('.......OO......./......OOOO....../.....OOnOOO...../......OnO......./.......n........',-3-d);K.o()}],
+['toast','h','식빵 모자',6,'나물','버터 한 조각 얹어서 바삭',1,K=>{K.m('....NNN..NNN..../...NLLLNNLLLN.../...NLLLYYLLLN.../...NLLLLLLLLN.../...NLLLLLLLLN.../...NNNNNNNNNN...',-5);K.o()}],
+['party','h','고깔모자',5,'아기','생일이 아니어도 축하하는 기분',1,K=>{K.m('.......YY......./.......PP......./......PWWP....../......PWWP....../.....PPPPPP...../.....WWWWWW...../....PPPPPPPP..../....WWWWWWWW....',-7);K.o()}],
+['tiara','h','작은 티아라',10,'유자','오늘의 공주님은 나',1,K=>{K.m('.......p......../....S..SS..S..../....SSSSSSSS....',-3);K.o()}],
+['halo','h','천사 고리',8,'아기','착한 일을 하면 조금 더 환해져요',2,(K,q)=>{const d=q.f?1:0;K.m('.....YYYYYY...../....Y......Y..../.....YYYYYY.....',-6-d);K.o()}],
+['hearts','f','하트 안경',8,'유자','보이는 게 다 사랑스러워요',1,(K,q)=>{const c='#ea6a80',y=q.ey;for(const e of q.e){for(const[x,yy]of[[e-1,-1],[e+1,-1],[e-2,0],[e+2,0],[e-2,1],[e+2,1],[e-1,2],[e+1,2],[e,3]])K.a(x,y+yy,1,1,c)}K.a(q.e[0]+3,y+1,q.e[1]-q.e[0]-5,1,c)}],
+['patch','f','해적 안대',6,'콩','「움직이는 보물섬」 선장님처럼',1,(K,q)=>{const e=q.e[1],y=q.ey;K.a(0,y-1,q.w,1,INK);K.a(e-1,y-1,q.ew+2,4,INK);K.a(e+q.ew-1,y,1,1,'#8f86ad')}],
+['rednose','f','빨간 코',4,'나물','썰매 끄는 사슴 흉내',1,(K,q)=>{const x=q.nx,y=q.ny;K.a(x-1,y-1,3,3,WC.D);K.a(x-1,y-1,3,2,WC.R);K.a(x-1,y-1,1,1,WC.P)}],
+['medal','n','종이 메달',6,'탱자','「걸어서 일등」 심판이 걸어 준 메달',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};if(q.lay){K.m('....RRRRRRRR..../......YYYY....../......YLYY......',0,o);return K.o()}K.m('....R......R..../.....R....R...../......RRRR....../......YYYY....../.....YYLYYY...../......YYYY......',0,o);K.o()}],
+['mapae','n','마패 목걸이',10,'콩','「울지 않는 고을」 어사의 마패',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};if(q.lay){K.m('....NNNNNNNN..../.....OYYYYO...../.....OYKKYO.....',0,o);return K.o()}K.m('....N......N..../.....N....N...../......NNNN....../.....OYYYYO...../.....OYKKYO...../.....OYKYYO...../......OOOO......',0,o);K.o()}],
+['bag','n','책가방',10,'아기','학교 가는 길, 안에는 츄르 하나',1,(K,q)=>{K.m(q.lay?'...RR......RR...':'...RR......RR.../...RR......RR.../...RR......RR...',0,{cut:[7,8],dup:[5,10]});K.o()},(K,q)=>{if(q.lay)return;const h=Math.max(5,Math.min(8,q.b-2));K.p(-4,0,5,h,WC.R);K.p(-4,0,5,2,WC.D);K.p(-2,2,1,1,WC.Y);K.o()}],
+['wing','n','꼬마 용 날개',12,'유자','「유자, 용을 줍다」의 아기 용이 빌려줬어요',2,(K,q)=>{},(K,q)=>{if(q.lay)return;const u=q.f?1:0;K.p(-5,-5+u,2,1,WC.M);K.p(-5,-4+u,4,1,WC.M);K.p(-5,-3+u,6,1,WC.M);K.p(-4,-2+u,6,1,WC.M);K.p(-3,-1+u,5,1,WC.t);K.p(-1,0+u,3,1,WC.t);K.p(-6,-4+u,1,1,WC.t);K.o()}],
+['pearl','n','진주 목걸이',6,'유자','한 알 한 알 또르르',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};if(q.lay){K.m('...W.W.W.W.W.W..',0,o);return K.o()}K.m('..W..........W../...W........W.../....W.W..W.W..../.......WW.......',0,o);K.o()}],
+['bib','n','턱받이',4,'아기','밥 먹을 땐 이게 있어야죠',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};if(q.lay){K.m('....bbbbbbbb....',0,o);return K.o()}K.m('....bbbbbbbb..../...bbbbbbbbbb.../...bbbbYYYbbb.../....bbbbbbbb..../.....bbbbbb.....',0,o);K.o()}],
+['tie','n','빨간 넥타이',5,'콩','회의가 있는 날의 차림',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};if(q.lay){K.m('......RRRR......',0,o);return K.o()}K.m('......RRRR....../.......RR......./.......DR......./.......RR......./......RRRR....../......RRRR....../.......RR.......',0,o);K.o()}],
+['ribbon','n','큰 리본',6,'아기','선물처럼 묶어 봤어요',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};K.m(q.lay?'..PPP..pp..PPP..':'..PPP..pp..PPP../..PpPPPppPPPpPP../..PPP..pp..PPP../.......pp......./......P..P......',0,o);K.o()}],
 ];
 const WMAP=Object.fromEntries(WLIST.map(([id,s,n,p,k,x,a,d,b,c,ny])=>[id,{id,s,n,p,k,x,a,d,b,c,ny}])),WSL={h:'머리',f:'얼굴',n:'몸'},WNY=Date.UTC(2026,11,31,15),wopen=w=>!w.ny||Date.now()>=WNY;
 /* 고양이마다 다른 머리와 목 자리. fl 그림이 왼쪽을 본다, lay 엎드려 있어서 몸이 안 보인다 */
