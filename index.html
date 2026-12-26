@@ -2281,7 +2281,7 @@ function wbuy(w){const ok=BAG.shard>=w.p,u=wtrio(w);
 
 /* ---- 업적 뱃지 ---- 지금까지의 기록이 뱃지로 쌓이고, 문패에 세 개까지 골라 단다. 상대의 업적도 볼 수 있다 */
 const BPAL={K:'#2b2540',W:'#ffffff',Y:'#ffd25e',O:'#f0944a',R:'#cf3a57',P:'#ff8fa6',B:'#6aa3ea',L:'#bfe0f5',G:'#6fbf73',H:'#a8dca0',S:'#f3d9a8',N:'#a9713f',V:'#8b78c4',E:'#cfc7e6'};
-const BT={책:'#fff1bf',고양이:'#ffe0e8',놀이:'#ece6ff',둘:'#ffd9c2',집:'#dff3e2',손:'#dcebff',날:'#f6ead8'};
+const BT={책:'#fff1bf',고양이:'#ffe0e8',놀이:'#ece6ff',둘:'#ffd9c2',집:'#dff3e2',손:'#dcebff',날:'#f6ead8',쪽지:'#d5efec'};
 /* [이름표, 이름, 얻었을 때 말, 얻는 법, 묶음, 기록 이름, 목표, 단위, 테두리(1 동, 2 은, 3 금), 그림 13줄]. 기록 이름은 bstat()의 열쇠. 한 묶음은 넷이나 여덟 개라 화면에서 줄이 딱 맞는다 */
 const BDG=[
 ['step','첫걸음','첫 장을 끝까지 쳤어요','첫 장을 끝까지 치면 얻어요','책','ch',1,'장',1,[
@@ -2452,62 +2452,6 @@ const BDG=[
 '..KNNNNNNNK..',
 '..KKKKKKKKK..',
 '.............']],
-['day7','일주일 출석','한 장이라도 끝낸 날이 이레예요','한 장이라도 끝낸 날이 이레가 되면 얻어요','날','days',7,'일',1,[
-'...K.....K...',
-'.KKKKKKKKKKK.',
-'.KRRRRRRRRRK.',
-'.KRRRRRRRRRK.',
-'.KKKKKKKKKKK.',
-'.KWWWWWWWWWK.',
-'.KWKWKWKWKWK.',
-'.KWWWWWWWWWK.',
-'.KWKWKWKWKWK.',
-'.KWWWWWWWWWK.',
-'.KWKWKWWWWWK.',
-'.KKKKKKKKKKK.',
-'.............']],
-['day30','한 달 출석','한 장이라도 끝낸 날이 서른 날이에요','한 장이라도 끝낸 날이 서른 날이 되면 얻어요','날','days',30,'일',2,[
-'...K.....K...',
-'.KKKKKKKKKKK.',
-'.KYYYYYYYYYK.',
-'.KYYYYYYYYYK.',
-'.KKKKKKKKKKK.',
-'.KWWWWWWWWWK.',
-'.KWKK.W.KKWK.',
-'.KKRRKWKRRKK.',
-'.KKRRRRRRRKK.',
-'.KWKRRRRRKWK.',
-'.KWWKRRRKWWK.',
-'.KWWWKRKWWWK.',
-'.KKKKKKKKKKK.']],
-['day100','백 일 출석','한 장이라도 끝낸 날이 백 일이에요','한 장이라도 끝낸 날이 백 일이 되면 얻어요','날','days',100,'일',3,[
-'......Y......',
-'.....KOK.....',
-'.....KWK.....',
-'.....KBK.....',
-'.KKKKKWKKKKK.',
-'.KPPPPPPPPPK.',
-'.KPWPPWPPWPK.',
-'.KWWWWWWWWWK.',
-'.KSSSSSSSSSK.',
-'.KRRRRRRRRRK.',
-'.KSSSSSSSSSK.',
-'.KKKKKKKKKKK.',
-'.............']],
-['streak7','일주일 연속','이레를 내리, 하루도 빠짐없이 한 장씩 끝냈어요','이레를 내리, 하루에 한 장씩 끝내면 얻어요','날','streak',7,'일',2,[
-'......K......',
-'.....KOK.....',
-'.....KOK.K...',
-'....KOOKKOK..',
-'....KOOOKOK..',
-'...KOOOOOOK..',
-'...KOOYOOOK..',
-'..KOOYYYOOOK.',
-'..KOYYYYYOOK.',
-'..KOYYYYYOOK.',
-'..KOOYYYOOK..',
-'...KKKKKKKK..',
-'.............']],
 ['night','올빼미','자정이 지난 깊은 밤에 한 장을 끝냈어요','자정부터 새벽 다섯 시 사이에 한 장을 끝내면 얻어요','날','night',1,'',1,[
 '..K.......K..',
 '..KNK...KNK..',
@@ -2605,20 +2549,6 @@ const BDG=[
 '....KKYKK....',
 '...KNNNNNK...',
 '...KKKKKKK...',
-'.............']],
-['pair7','나란히 이레','둘 다 글을 친 날이 이레예요','둘 다 한 장이라도 끝낸 날이 이레가 되면 얻어요','둘','pair',7,'일',2,[
-'.....R.R.....',
-'.....RRR.....',
-'K....KRK....K',
-'KK..KK.KK..KK',
-'KVKKVK.KOKKOK',
-'KVVVVK.KOOOOK',
-'KYVVYK.KKOOKK',
-'KVVVVK.KOOOOK',
-'KVPPVK.KOPPOK',
-'.KVVK...KOOK.',
-'..KK.....KK..',
-'.............',
 '.............']],
 ['both','같은 책','둘 다 끝까지 읽은 책이 생겼어요','같은 책을 둘 다 끝까지 읽으면 얻어요','둘','both',1,'권',1,[
 '....KK.KK....',
@@ -2843,19 +2773,89 @@ const BDG=[
 '..KBBBBBBBK..',
 '..KBBBBBBBK..',
 '..KKKKKKKKK..',
+'.............']],
+['twin5','닮은 도감','둘 다 가진 고양이 카드가 다섯 장이에요','둘 다 가진 고양이 카드가 다섯 장이 되면 얻어요','둘','twin',5,'장',2,[
+'.....R.R.....',
+'.....RRR.....',
+'......R......',
+'.KKKKK.KKKKK.',
+'KBBBBBKGGGGGK',
+'KBKBKBKGKGKGK',
+'KBKKKBKGKKKGK',
+'KBKWKBKGKWKGK',
+'KBKKKBKGKKKGK',
+'KBBBBBKGGGGGK',
+'KYYYYYKYYYYYK',
+'.KKKKK.KKKKK.',
+'.............']],
+['note1','첫 쪽지','첫 쪽지를 고양이에게 맡겼어요','쪽지를 한 장 보내면 얻어요','쪽지','sent',1,'장',1,[
+'.............',
+'.............',
+'KKKKKKKKKKKKK',
+'KYWWWWWWWWWYK',
+'KWYWWWWWWWYWK',
+'KWWYWWWWWYWWK',
+'KWWWYRWRYWWWK',
+'KWWWWRRRWWWWK',
+'KWWWYWRWYWWWK',
+'KWWYWWWWWYWWK',
+'KWYWWWWWWWYWK',
+'KKKKKKKKKKKKK',
+'.............']],
+['note10','쪽지 열 장','쪽지를 열 장 보냈어요','쪽지를 열 장 보내면 얻어요','쪽지','sent',10,'장',2,[
+'.............',
+'..KKKKKKKKK..',
+'..KLLLRLLLK..',
+'.KKKKKRKKKKK.',
+'.KPPPPRPPPPK.',
+'KKKKKKRKKKKKK',
+'KYWWWWRWWWWYK',
+'KWYWWRRRWWYWK',
+'KRRRRRRRRRRRK',
+'KWWWYRRRYWWWK',
+'KWWWWWRWWWWWK',
+'KKKKKKKKKKKKK',
+'.............']],
+['mail5','다섯 집배원','다섯 고양이에게 모두 쪽지를 맡겨 봤어요','콩, 나물, 탱자, 유자, 아기에게 한 번씩 쪽지를 맡기면 얻어요','쪽지','ncats',5,'마리',2,[
+'....KKKKK....',
+'...KBBBBBK...',
+'..KBBBYBBBK..',
+'..KBBYYYBBK..',
+'.KKKKKKKKKKK.',
+'.KSKKKKKKKSK.',
+'.KSSSSSSSSSK.',
+'KSSKSSSSSKSSK',
+'KSSKSSSSSKSSK',
+'KSPSSSKSSSPSK',
+'.KSSSKSKSSSK.',
+'..KKKKKKKKK..',
+'.............']],
+['paper4','편지지 네 가지','편지지 네 가지를 모두 써 봤어요','줄무늬, 하트, 밤하늘, 풀잎 편지지를 한 번씩 쓰면 얻어요','쪽지','npapers',4,'가지',1,[
+'.............',
+'.KKKKKKKKKKK.',
+'.KYYYYKPPPPK.',
+'.KWWWWKPRPRK.',
+'.KYYYYKPRRRK.',
+'.KWWWWKPPRPK.',
+'.KKKKKKKKKKK.',
+'.KVVVVKHHHHK.',
+'.KVYVVKHGHHK.',
+'.KVVVYKHGGHK.',
+'.KVYVVKHHGHK.',
+'.KKKKKKKKKKK.',
 '.............']]
 ].map(a=>({id:a[0],n:a[1],d:a[2],c:a[3],g:a[4],k:a[5],goal:a[6],u:a[7],t:a[8],px:a[9]}));
-const BMAP=Object.fromEntries(BDG.map(b=>[b.id,b])),BGR=[['책','책 읽기'],['손','타자 솜씨'],['날','출석'],['둘','둘이서'],['고양이','고양이 카드'],['놀이','룰렛과 복권'],['집','홈 꾸미기']];
+const BMAP=Object.fromEntries(BDG.map(b=>[b.id,b])),BGR=[['책','책 읽기'],['손','타자 솜씨'],['둘','둘이서'],['쪽지','쪽지'],['고양이','고양이 카드'],['놀이','룰렛과 복권'],['집','홈 꾸미기'],['날','특별한 때']];
 /* 서버가 센 기록. 없으면(서버 적용 전) 뱃지 화면은 숨긴다. 서버만 아는 기록(BNS)을 아직 안 세어 주면 그 뱃지는 목록에서 뺀다 */
 let BSV=false,BST={me:[],mate:[],stats:null,mstats:null},BSEL=[],bst=0;
-const BNS=['pair','xmas','newyear','lucky'],bls=()=>BDG.filter(b=>!ON||!BNS.includes(b.k)||b.k in(BST.stats||{})),bid=a=>(a||[]).filter(id=>BMAP[id]).slice(0,3);
+const BNS=['xmas','newyear','lucky','sent','ncats','npapers'],bls=()=>BDG.filter(b=>!ON||!BNS.includes(b.k)||b.k in(BST.stats||{})),bid=a=>(a||[]).filter(id=>BMAP[id]).slice(0,3);
 const bpend=()=>bst||WQ.some(q=>q[0]==='typing_set_badges');
 function badset(o){BSV=!!o;if(!o)return;BST=o;if(!bpend())BSEL=bid(o.me)}
 if(!ON)BSEL=bid(DISK.get('typing-badges'));
 /* 기록 한 벌. 서버가 센 것에 화면이 아는 것(책, 카드, 소품, 배경, 홈)을 보탠다. m 이면 상대의 기록 */
 function bstat(m){const s=(m?BST.mstats:BST.stats)||{},his=b=>MATE?.books?.[b.id]||0,rd=m?his:readN,ot=m?readN:his,L=b=>b.stages.length,dn=BS.filter(b=>rd(b)>=L(b)),C=Object.entries((m?MATE?.cards:BAG.c)||{}).filter(([,c])=>c.n>0),n=(k,v)=>Math.max(+s[k]||0,m?0:v||0);
-  return{ch:Math.max(n('ch'),BS.reduce((a,b)=>a+rd(b),0)),sec:n('sec'),cpm:s.cpm>600?0:n('cpm'),days:n('days'),streak:n('streak'),night:n('night'),morn:n('morn'),xmas:n('xmas'),newyear:n('newyear'),pair:n('pair'),spins:n('spins'),lucky:n('lucky'),boss:n('boss'),lotto:n('lotto'),win:n('win'),
-    books:dn.length,long:dn.filter(b=>b.length==='장편').length,heroes:new Set(dn.map(b=>b.hero)).size,both:dn.filter(b=>ot(b)>=L(b)).length,cards:C.length,legend:C.filter(([k])=>+k>=37).length,gifts:C.filter(([,c])=>c.b==='선물').length,
+  return{ch:Math.max(n('ch'),BS.reduce((a,b)=>a+rd(b),0)),sec:n('sec'),cpm:s.cpm>600?0:n('cpm'),night:n('night'),morn:n('morn'),xmas:n('xmas'),newyear:n('newyear'),sent:n('sent'),ncats:n('ncats'),npapers:n('npapers'),spins:n('spins'),lucky:n('lucky'),boss:n('boss'),lotto:n('lotto'),win:n('win'),
+    books:dn.length,long:dn.filter(b=>b.length==='장편').length,heroes:new Set(dn.map(b=>b.hero)).size,both:dn.filter(b=>ot(b)>=L(b)).length,cards:C.length,twin:C.filter(([k])=>((m?BAG.c:MATE?.cards)||{})[k]?.n>0).length,legend:C.filter(([k])=>+k>=37).length,gifts:C.filter(([,c])=>c.b==='선물').length,
     wears:n('wears',Object.keys(BAG.wr||{}).length),rooms:n('rooms',Object.keys(BAG.rm||{}).length),home:(m?HOSTS?.home:HDID)?1:0}}
 const bgot=(b,st)=>st[b.k]>=b.goal,bcnt=m=>{const st=bstat(m);return bls().filter(b=>bgot(b,st)).length};
 /* 뱃지 그림: 19칸 동전 위에 13칸 그림. 테두리는 어려울수록 동, 은, 금. 못 얻은 것은 어둡게 새겨 둔다 */
@@ -2896,7 +2896,7 @@ function ach(o={}){if(!o.keep){if(!on('ach'))ABACK=VISIT;AWHO=!!o.mate&&btwo();B
   $('abk').textContent=ABACK?'돌아가기':'홈';$('ac').innerHTML=`${n}<small> / ${L.length}</small>`;$('at').hidden=!btwo();
   if(btwo()){$('at').innerHTML=[[me,0],[you,1]].map(([w,k])=>`<button aria-pressed="${!!k===m}">${w}<small>${bcnt(!!k)}</small></button>`).join('');[...$('at').children].forEach((e,k)=>e.onclick=()=>{if(!!k===AWHO)return;sfx('tap');ach({mate:!!k})})}
   $('ap').innerHTML=`<span>${m?you:me}의 서재</span>${[0,1,2].map(i=>sel[i]?`<button data-k="${sel[i]}" aria-label="${BMAP[sel[i]].n}, 문패에 단 뱃지">${bimg(sel[i],true,2)}</button>`:BNO).join('')}`;
-  $('ag').innerHTML=(m||BSEL.length||!n?'':'<p>얻은 뱃지를 세 개까지 문패에 달 수 있어요</p>')+BGR.map(([g,t])=>{const G5=L.filter(b=>b.g===g);return`<section style="--c:${BT[g]}"><h2>${t}<span>${G5.filter(b=>bgot(b,st)).length} / ${G5.length}</span></h2><ul>${G5.map(b=>{const y=bgot(b,st),w=sel.includes(b.id),f=bfmt(b,st[b.k]);return`<li><button class="${y?'o':'e'}${w?' w':''}" data-k="${b.id}" aria-label="${b.n}, ${y?w?'문패에 달았음':'얻음':`아직${f?`, ${f}`:''}`}">${bimg(b.id,y,3)}${!m&&BFV.includes(b.id)?'<em>새로</em>':''}<span>${b.n}</span>${w?'<small>문패에 달림</small>':y||!f?'':`<small>${f}</small>`}</button></li>`}).join('')}</ul></section>`}).join('');
+  $('ag').innerHTML=(m||BSEL.length||!n?'':'<p>얻은 뱃지를 세 개까지 문패에 달 수 있어요</p>')+BGR.map(([g,t])=>{const G5=L.filter(b=>b.g===g);if(!G5.length)return'';return`<section style="--c:${BT[g]}"><h2>${t}<span>${G5.filter(b=>bgot(b,st)).length} / ${G5.length}</span></h2><ul>${G5.map(b=>{const y=bgot(b,st),w=sel.includes(b.id),f=bfmt(b,st[b.k]);return`<li><button class="${y?'o':'e'}${w?' w':''}" data-k="${b.id}" aria-label="${b.n}, ${y?w?'문패에 달았음':'얻음':`아직${f?`, ${f}`:''}`}">${bimg(b.id,y,3)}${!m&&BFV.includes(b.id)?'<em>새로</em>':''}<span>${b.n}</span>${w?'<small>문패에 달림</small>':y||!f?'':`<small>${f}</small>`}</button></li>`}).join('')}</ul></section>`}).join('');
   for(const e of[...$('ap').querySelectorAll('button'),...$('ag').querySelectorAll('button')])e.onclick=()=>{sfx('tap');bsee(e.dataset.k)};
   if(!o.keep&&!on('ach')){exoff();show('ach')}$('ag').scrollTop=o.keep?y0:0;if(o.to)$('ag').querySelector(`[data-k=${o.to}]`)?.scrollIntoView({block:'center'})}
 $('abk').onclick=()=>{const v=ABACK;ABACK=false;home();if(v&&HOSTS)visit()};
