@@ -4954,6 +4954,21 @@ function fin(){if(BK.boss){const k=BO.claim;BO.claim=null;if(!ON)blocal({claim:1
   const last=sn===BK.stages.length-1;$('et').innerHTML=last?'책 한 권을 <br>다 읽었어요':`${ONE[sn]?ONE[sn]+' 장을':`${sn+1}장을`} <br>다 읽었어요`;$('nx').textContent=last?'도서관으로':'다음 장으로';top=Math.max(top,last?sn:sn+1);chaps(last?0:sn+1);mkend();show('end')}
 
 const ta=$('ta');ta.addEventListener('input',onType);ta.addEventListener('compositionstart',()=>comp=true);ta.addEventListener('compositionend',()=>{comp=false;if(!S.over)onType()});ta.onfocus=()=>{$('tap').classList.remove('on');if($('play').classList.contains('on'))navs('play');ta.selectionStart=ta.value.length};ta.onblur=()=>{if(S&&!S.over)$('tap').classList.add('on');if($('play').classList.contains('on'))setTimeout(()=>{if($('play').classList.contains('on'))navs('play')},60)};
+/* ===== 놀이 입력칸 돌보기 =====
+   놀이 입력칸에는 이미 셈한 글이 쌓여 있다(base 까지가 셈한 글자). 다른 창에 다녀오면 커서가 앞으로 가거나 자판이 글을 바꿔 놓아 옛 낱말이 새 글로 섞였다.
+   그래서 칸을 떠날 때와 돌아올 때 셈한 글을 비우고, 커서는 늘 맨 뒤에 둔다. 셋째 값이 1 이면 치던 글도 비운다(움직이는 낱말을 치는 놀이) */
+const TBX={yi:[()=>YG,ytext,1],fi:[()=>FG,ftext,1],vgi:[()=>VG,vtext],poi:[()=>OG,potext],rsi:[()=>RG,rtext],dwi:[()=>DG,dwtext],mvi:[()=>MV,mvtext],cxi:[()=>CG,ctext],xri:[()=>XG,xtext],bi:[()=>BG,btext]};
+const tbend=e=>{if(document.activeElement===e&&!e._c&&(e.selectionStart!==e.value.length||e.selectionEnd!==e.value.length))try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}};
+function tbclean(e){const q=TBX[e.id],G=q&&q[0]();if(!e.value)return void(e._v='',G&&(G.base=0));let t='';if(G&&!q[2]){let i=0,n=G.base;for(;i<e.value.length&&n>0;i++)if(norm(e.value[i]))n--;t=e.value.slice(i).trimStart()}
+  e.value=t;e._v=norm(t);if(G){G.base=0;if(q[2])q[1]()}}
+const tbback=e=>{for(const w of[0,80,350])setTimeout(()=>{if(document.activeElement!==e||document.hidden)return;if(!w&&!e._c&&TBX[e.id])tbclean(e);tbend(e)},w)};
+for(const e of[...Object.keys(TBX).map($),$('ta')]){e.addEventListener('compositionstart',()=>e._c=1);e.addEventListener('compositionend',()=>e._c=0);
+  e.addEventListener('blur',()=>{e._c=0;if(e===ta)comp=false;else tbclean(e)});e.addEventListener('focus',()=>tbback(e))}
+/* 자판이 칸을 통째로 갈아 끼우면 앞에서 센 숫자는 버린다. 하나씩 지우는 것은 그대로 둔다. 놀이가 읽기 전에 먼저 본다 */
+document.addEventListener('input',ev=>{const e=ev.target,q=TBX[e.id],G=q&&q[0]();if(!G)return;const v=norm(e.value),o=e._v||'';if(v.length<G.base){let k=0;while(k<v.length&&v[k]===o[k])k++;if(k<v.length-1||v.length===1&&o.length>2)G.base=0}e._v=v},true);
+document.addEventListener('selectionchange',()=>{const e=document.activeElement;if(e&&(TBX[e.id]||e===ta))tbend(e)});
+document.addEventListener('visibilitychange',()=>{const e=document.activeElement;if(!e||!(TBX[e.id]||e===ta))return;if(document.hidden){e._c=0;if(e===ta)comp=false;else tbclean(e)}else tbback(e)});
+
 ta.onpaste=e=>e.preventDefault();ta.onclick=()=>ta.setSelectionRange(ta.value.length,ta.value.length);
 $('open').onclick=()=>{if(!hasB(BK))return opn();ps=[];reset();const p0=spotOf(BK);if(p0&&p0.s===sn)resume(p0);show('play');size();ta.focus();const c=$('cover');if(!calm){c.classList.add('open');setTimeout(()=>c.classList.remove('open'),850)}sfx('open');vl=norm($('ta').value).length;air()};$('nx').onclick=()=>{if(sn===BK.stages.length-1){lib();return}load(sn+1);reset();show('play');size();ta.focus();sfx('page');vl=0;air()};$('again').onclick=()=>{reset();show('play');size();ta.focus();sfx('page');vl=0;air()};
 const vv=window.visualViewport,fit=()=>{$('app').style.height=(vv?Math.round(vv.height):innerHeight)+'px';window.scrollTo(0,0);size()};if(vv){vv.onresize=fit;vv.onscroll=()=>window.scrollTo(0,0)}else addEventListener('resize',fit);fit();const rot=()=>$('rot').classList.toggle('on',matchMedia('(pointer:coarse)').matches&&screen.width<1000&&(screen.orientation?screen.orientation.type.startsWith('landscape'):Math.abs(window.orientation||0)===90));$('rot').firstChild.src=A.hero['유자'][0];rot();addEventListener('orientationchange',()=>setTimeout(rot,120));screen.orientation?.addEventListener?.('change',rot);addEventListener('resize',()=>{if($('home').classList.contains('on'))hsize()});
