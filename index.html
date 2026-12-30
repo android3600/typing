@@ -2614,7 +2614,7 @@ function wbuy(w){const ok=BAG.shard>=w.p,u=wtrio(w);
 
 /* ---- 업적 뱃지 ---- 지금까지의 기록이 뱃지로 쌓이고, 문패에 세 개까지 골라 단다. 상대의 업적도 볼 수 있다 */
 const BPAL={K:'#2b2540',W:'#ffffff',Y:'#ffd25e',O:'#f0944a',R:'#cf3a57',P:'#ff8fa6',B:'#6aa3ea',L:'#bfe0f5',G:'#6fbf73',H:'#a8dca0',S:'#f3d9a8',N:'#a9713f',V:'#8b78c4',E:'#cfc7e6'};
-const BT={책:'#fff1bf',고양이:'#ffe0e8',놀이:'#ece6ff',둘:'#ffd9c2',집:'#dff3e2',손:'#dcebff',날:'#f6ead8',쪽지:'#d5efec',모험:'#e4edb2',식당:'#ffdcb4',방탈출:'#cfe0f0',텃밭:'#e6cda4',그림:'#d3c6f2',배달:'#b9dcd2',책갈피:'#e9dcf5',우리책:'#f3e3b8'};
+const BT={책:'#fff1bf',고양이:'#ffe0e8',놀이:'#ece6ff',둘:'#ffd9c2',집:'#dff3e2',손:'#dcebff',날:'#f6ead8',쪽지:'#d5efec',모험:'#e4edb2',식당:'#ffdcb4',방탈출:'#cfe0f0',텃밭:'#e6cda4',그림:'#d3c6f2',배달:'#b9dcd2',책갈피:'#e9dcf5',우리책:'#f3e3b8',맞히기:'#cbd6f4'};
 /* [이름표, 이름, 얻었을 때 말, 얻는 법, 묶음, 기록 이름, 목표, 단위, 테두리(1 동, 2 은, 3 금), 그림 13줄]. 기록 이름은 bstat()의 열쇠. 한 묶음은 넷이나 여덟 개라 화면에서 줄이 딱 맞는다 */
 const BDG=[
 ['step','첫걸음','첫 장을 끝까지 쳤어요','첫 장을 끝까지 치면 얻어요','책','ch',1,'장',1,[
@@ -3680,9 +3680,65 @@ const BDG=[
 'KWGGGWKWVVVWK',
 'KWWWWWKWWWWWK',
 'KWGGWWKWVVWWK',
+'KKKKKKKKKKKKK']],
+['gq1','첫 카드가 뒤집힌 날','카드 한 장을 함께 열었어요','둘 다 답을 적어 카드 한 장을 열면 얻어요','맞히기','gqop',1,'장',1,[
+'.............',
+'KKKKKK.......',
+'KVVVVK.......',
+'KVWWVK.KKKKKK',
+'KVVWVK.KSSSSK',
+'KVWVVK.KEEESK',
+'KVVVVK.KSSSSK',
+'KVWVVK.KEESSK',
+'KVVVVK.KSSSSK',
+'KKKKKK.KEEESK',
+'.......KSSSSK',
+'.......KKKKKK',
+'.............']],
+['gqhit','서로 통했네','서로의 답을 딱 맞혔어요','한 카드에서 두 사람의 짐작이 모두 맞으면 얻어요','맞히기','gqtw',1,'장',2,[
+'.............',
+'.KKKKKK......',
+'KVVVVVVK.....',
+'KVVYYVVK.....',
+'KVVYYVKKKKKK.',
+'KVVVVKBBBBBBK',
+'.KVKKKBBYYBBK',
+'.KK..KBBYYBBK',
+'.....KBBBBBBK',
+'......KKKBBK.',
+'........KBK..',
+'.........K...',
+'.............']],
+['gqcat','질문하러 온 고양이들','다섯 고양이의 질문을 모두 만났어요','다섯 고양이가 낸 질문을 저마다 한 장씩 열면 얻어요','맞히기','gqca',5,'마리',2,[
+'.KK.......KK.',
+'.KOK.KKK.KOK.',
+'.KOOKVVVKOOK.',
+'.KOOOVWVOOOK.',
+'KOOOOKVKOOOOK',
+'KOOOOOOOOOOOK',
+'KOOKOOOOOKOOK',
+'KOOKOOOOOKOOK',
+'KOOOOONOOOOOK',
+'.KOOONONOOOK.',
+'..KKKKKKKKK..',
+'.KWEEEEEEEWK.',
+'.KKKKKKKKKKK.']],
+['gq30','우리만 아는 서른 가지','카드 상자가 두둑해졌어요','카드 서른 장을 함께 열면 얻어요','맞히기','gqop',30,'장',3,[
+'...KKK.......',
+'..KVVVKKKKK..',
+'..KVWVKSSSK..',
+'.KKVVVKEESKK.',
+'.KBKVVKSSSKBK',
+'.KBBKVKEEKBBK',
+'KKKKKKKKKKKKK',
+'KNNNNNNNNNNNK',
+'KNNNNKKKNNNNK',
+'KNNNNKYKNNNNK',
+'KNNNNKKKNNNNK',
+'KNNNNNNNNNNNK',
 'KKKKKKKKKKKKK']]
 ].map(a=>({id:a[0],n:a[1],d:a[2],c:a[3],g:a[4],k:a[5],goal:a[6],u:a[7],t:a[8],px:a[9]}));
-const BMAP=Object.fromEntries(BDG.map(b=>[b.id,b])),BGR=[['책','책 읽기'],['손','타자 솜씨'],['둘','둘이서'],['쪽지','쪽지'],['책갈피','명대사 책갈피'],['고양이','고양이 카드'],['모험','놀이'],['식당','고양이 식당'],['방탈출','서재 방탈출'],['텃밭','고양이 텃밭'],['배달','고양이 배달부'],['그림','둘이 그리기'],['우리책','둘이 쓰는 책'],['놀이','룰렛과 복권'],['집','홈 꾸미기'],['날','특별한 때']];
+const BMAP=Object.fromEntries(BDG.map(b=>[b.id,b])),BGR=[['책','책 읽기'],['손','타자 솜씨'],['둘','둘이서'],['쪽지','쪽지'],['책갈피','명대사 책갈피'],['고양이','고양이 카드'],['모험','놀이'],['식당','고양이 식당'],['방탈출','서재 방탈출'],['텃밭','고양이 텃밭'],['배달','고양이 배달부'],['그림','둘이 그리기'],['우리책','둘이 쓰는 책'],['맞히기','서로 맞히기'],['놀이','룰렛과 복권'],['집','홈 꾸미기'],['날','특별한 때']];
 /* 서버가 센 기록. 없으면(서버 적용 전) 뱃지 화면은 숨긴다. 서버만 아는 기록(BNS)을 아직 안 세어 주면 그 뱃지는 목록에서 뺀다 */
 let BSV=false,BST={me:[],mate:[],stats:null,mstats:null},BSEL=[],bst=0;
 const BNS=['xmas','newyear','lucky','sent','ncats','npapers'],bls=()=>BDG.filter(b=>!ON||!BNS.includes(b.k)||b.k in(BST.stats||{})),bid=a=>(a||[]).filter(id=>BMAP[id]).slice(0,3);
@@ -3692,7 +3748,7 @@ if(!ON)BSEL=bid(DISK.get('typing-badges'));
 /* 놀이 기록은 놀이 화면이 가진 것(TOY, MTOY)을 그대로 센다. fly 는 닿은 곳의 수라서 한 번도 날지 않았으면 0 */
 /* 책갈피는 뺄 수 있으니, 내 것은 가장 많았던 때를 기기에 적어 두어 얻은 뱃지가 사라지지 않게 한다 */
 function bmarks(t,o,m){const K=Object.keys(t.mark||{}),r={marks:K.length,mhero:new Set(K.map(k=>ALL[parseInt(k.slice(1))-1]?.hero).filter(Boolean)).size,mark2:K.filter(k=>o.mark?.[k]).length};if(m||!TRD)return r;const q='typing-marks-'+(isG?'g':'m'),D=DISK.get(q)||{};let up=0;for(const k in r){if(r[k]>(D[k]||0)){D[k]=r[k];up=1}r[k]=D[k]}if(up)DISK.set(q,D);return r}
-function bplays(m){const t=(m?MTOY:TOY)||TK0(),o=(m?TOY:MTOY)||TK0(),f=FID.filter(k=>t.fish[k]),s=SONG.filter(q=>t.songs[q.id]),fn=C.filter(c=>rknow(c.no,t).fan),rm=XR.filter(c=>t.cases[c.id]);return{fall:f.length,fleg:f.filter(k=>FSH[k][1]===3).length,songs:s.length,duet:s.filter(q=>o.songs[q.id]).length,fly:t.fly[0]?yzone(t.fly[1])+1:0,cases:CASE.filter(c=>t.cases[c.id]).length,fans:fn.length,fan2:fn.filter(c=>rknow(c.no,o).fan).length,rooms:rm.length,room2:rm.filter(c=>o.cases[c.id]).length,lastd:t.cases.xall?1:0,/* 한 사람은 달님 방, 한 사람은 갱순 방 */duo:XD.filter(q=>[['g','m'],['m','g']].some(([a,b])=>t.cases[q[a].id]&&o.cases[q[b].id])).length,harv:vgrown(t)?1:0,crops:vgrown(t),pals:vfriends(t),/* 그림은 둘이 함께 쓰므로 누구 것을 세든 같다 */pics:dwcount(),/* 둘이 쓴 책도 함께 쓰는 것이라 누구 것을 세든 같다 */...pncnt(),easel:t.easel?.k?1:0,stamp:pgot(t),town:PLK.filter(k=>!PLO[k][0]&&t.post?.[k]).length,post2:PLK.filter(k=>t.post?.[k]&&o.post?.[k]).length,...bmarks(t,o,m),crop2:VID.filter(k=>t.grow?.[k]&&o.grow?.[k]).length}}
+function bplays(m){const t=(m?MTOY:TOY)||TK0(),o=(m?TOY:MTOY)||TK0(),f=FID.filter(k=>t.fish[k]),s=SONG.filter(q=>t.songs[q.id]),fn=C.filter(c=>rknow(c.no,t).fan),rm=XR.filter(c=>t.cases[c.id]);return{fall:f.length,fleg:f.filter(k=>FSH[k][1]===3).length,songs:s.length,duet:s.filter(q=>o.songs[q.id]).length,fly:t.fly[0]?yzone(t.fly[1])+1:0,cases:CASE.filter(c=>t.cases[c.id]).length,fans:fn.length,fan2:fn.filter(c=>rknow(c.no,o).fan).length,rooms:rm.length,room2:rm.filter(c=>o.cases[c.id]).length,lastd:t.cases.xall?1:0,/* 한 사람은 달님 방, 한 사람은 갱순 방 */duo:XD.filter(q=>[['g','m'],['m','g']].some(([a,b])=>t.cases[q[a].id]&&o.cases[q[b].id])).length,harv:vgrown(t)?1:0,crops:vgrown(t),pals:vfriends(t),/* 그림은 둘이 함께 쓰므로 누구 것을 세든 같다 */pics:dwcount(),/* 둘이 쓴 책도 함께 쓰는 것이라 누구 것을 세든 같다 */...pncnt(),...gqcnt(),easel:t.easel?.k?1:0,stamp:pgot(t),town:PLK.filter(k=>!PLO[k][0]&&t.post?.[k]).length,post2:PLK.filter(k=>t.post?.[k]&&o.post?.[k]).length,...bmarks(t,o,m),crop2:VID.filter(k=>t.grow?.[k]&&o.grow?.[k]).length}}
 /* 기록 한 벌. 서버가 센 것에 화면이 아는 것(책, 카드, 소품, 배경, 홈)을 보탠다. m 이면 상대의 기록 */
 function bstat(m){const s=(m?BST.mstats:BST.stats)||{},his=b=>MATE?.books?.[b.id]||0,rd=m?his:readN,ot=m?readN:his,L=b=>b.stages.length,dn=BS.filter(b=>rd(b)>=L(b)),C=Object.entries((m?MATE?.cards:BAG.c)||{}).filter(([,c])=>c.n>0),n=(k,v)=>Math.max(+s[k]||0,m?0:v||0);
   return{ch:Math.max(n('ch'),BS.reduce((a,b)=>a+rd(b),0)),sec:n('sec'),cpm:s.cpm>600?0:n('cpm'),night:n('night'),morn:n('morn'),xmas:n('xmas'),newyear:n('newyear'),sent:n('sent'),ncats:n('ncats'),npapers:n('npapers'),spins:n('spins'),lucky:n('lucky'),boss:n('boss'),lotto:n('lotto'),win:n('win'),
@@ -5342,6 +5398,8 @@ const gqerr=e=>{toast(e.message==='BAD_LINE'?'글자가 든 말로 적어 주세
 /* 다음 질문: 상대가 먼저 적은 것, 그다음 아직 아무도 안 적은 것. 방금 넘긴 질문은 뒤로 미룬다 */
 const gqskip=()=>DISK.get(gqkey('skip'))||[];
 function gqdraw(){const D=new Set([...GQ.m.map(r=>r[0]),...GQ.o.map(r=>r.q)]),L=GQA.filter(q=>!D.has(q)),S=gqskip(),f=L.filter(q=>!S.includes(q)),n=GQ.n.filter(q=>f.includes(q)),w=n.length?n.slice(0,1):f.length?f:L.length?[S.find(q=>L.includes(q))||L[0]]:[];/* 같은 고양이가 잇따라 묻지 않게 */const o=w.length>1&&GW?w.filter(q=>q[0]!==GW.q[0]):w,P=o.length?o:w;return P[Math.random()*P.length|0]}
+/* 뱃지가 셀 것: 함께 연 카드, 서로 통한 카드, 질문한 고양이. 아직 안 뒤집어 본 카드가 통했는지는 하루 동안 뱃지로도 알려 주지 않는다. 가장 많았던 때를 기기에 적어 둔다 */
+function gqcnt(){const a=DISK.get('typing-guess-cnt')||[0,0,0],O=GQ.o,V=gqseen(),b=[O.length,O.filter(r=>gqmy(r)&&gqyo(r)&&(V.includes(r.q)||Date.now()-new Date(r.t)>864e5)).length,new Set(O.map(r=>GQM[r.q].k)).size].map((n,i)=>Math.max(n,a[i]));if(b.some((n,i)=>n>a[i]))DISK.set('typing-guess-cnt',b);return{gqop:b[0],gqtw:b[1],gqca:b[2]}}
 /* ---- 목록 ---- */
 const gqseen=()=>DISK.get(gqkey('seen'))||[],gqface1=k=>`<img alt="" src="${A.face[GQM[k].h]}">`;
 function gqlist(re){const y=$('gqll').scrollTop,O=GQ.o.slice().reverse(),V=gqseen(),left=GQA.length-GQ.m.length-GQ.o.length;$('gqlc').textContent=O.length?`${O.length}장`:'';GR=null;
