@@ -2608,7 +2608,7 @@ function wbuy(w){const ok=BAG.shard>=w.p,u=wtrio(w);
 
 /* ---- 업적 뱃지 ---- 지금까지의 기록이 뱃지로 쌓이고, 문패에 세 개까지 골라 단다. 상대의 업적도 볼 수 있다 */
 const BPAL={K:'#2b2540',W:'#ffffff',Y:'#ffd25e',O:'#f0944a',R:'#cf3a57',P:'#ff8fa6',B:'#6aa3ea',L:'#bfe0f5',G:'#6fbf73',H:'#a8dca0',S:'#f3d9a8',N:'#a9713f',V:'#8b78c4',E:'#cfc7e6'};
-const BT={책:'#fff1bf',고양이:'#ffe0e8',놀이:'#ece6ff',둘:'#ffd9c2',집:'#dff3e2',손:'#dcebff',날:'#f6ead8',쪽지:'#d5efec',모험:'#e4edb2',식당:'#ffdcb4',방탈출:'#cfe0f0',텃밭:'#e6cda4',그림:'#d3c6f2',배달:'#b9dcd2',책갈피:'#e9dcf5'};
+const BT={책:'#fff1bf',고양이:'#ffe0e8',놀이:'#ece6ff',둘:'#ffd9c2',집:'#dff3e2',손:'#dcebff',날:'#f6ead8',쪽지:'#d5efec',모험:'#e4edb2',식당:'#ffdcb4',방탈출:'#cfe0f0',텃밭:'#e6cda4',그림:'#d3c6f2',배달:'#b9dcd2',책갈피:'#e9dcf5',우리책:'#f3e3b8'};
 /* [이름표, 이름, 얻었을 때 말, 얻는 법, 묶음, 기록 이름, 목표, 단위, 테두리(1 동, 2 은, 3 금), 그림 13줄]. 기록 이름은 bstat()의 열쇠. 한 묶음은 넷이나 여덟 개라 화면에서 줄이 딱 맞는다 */
 const BDG=[
 ['step','첫걸음','첫 장을 끝까지 쳤어요','첫 장을 끝까지 치면 얻어요','책','ch',1,'장',1,[
@@ -3632,9 +3632,51 @@ const BDG=[
 '.KPPK...KBBK.',
 '.KKKK...KKKK.',
 '.K..K...K..K.',
-'.............']]
+'.............']],
+['pen1','지은이는 우리','둘이 쓴 첫 책이 완성됐어요','둘이 쓰는 책 한 권을 완성하면 얻어요','우리책','pens',1,'권',1,[
+'.............',
+'KKKKKK.KKKKKK',
+'KWWWWWKWWWWWK',
+'KWPPPWKWBBBWK',
+'KWWWWWKWWWWWK',
+'KWPPPWKWBBBWK',
+'KWWWWWKWWWWWK',
+'KWPPWWKWBBWWK',
+'KWWWWWKWWWWWK',
+'KKKKKKKKKKKKK',
+'.KRRRRKRRRRK.',
+'..KKKKKKKKK..',
+'.............']],
+['pen3','세 권의 책등','우리가 쓴 책이 세 권 꽂혔어요','둘이 쓰는 책 세 권을 완성하면 얻어요','우리책','pens',3,'권',2,[
+'.............',
+'.....KKKK....',
+'.KKKKKBBK....',
+'.KPPPKBBK.KK.',
+'.KYYYKBBKKYYK',
+'.KPPPKWWKYYYK',
+'.KPPPKBBKYYK.',
+'.KPPPKBBKYYK.',
+'.KPPPKWWKWYK.',
+'.KYYYKBBKYYK.',
+'.KPPPKBBKYYK.',
+'KKKKKKKKKKKKK',
+'KNNNNNNNNNNNK']],
+['pen5','모두 한 번씩','다섯 고양이가 모두 주인공이 됐어요','다섯 고양이를 저마다 주인공으로 한 책을 완성하면 얻어요','우리책','penh',5,'마리',3,[
+'......K......',
+'.....KYK.....',
+'KKKKKYYYKKKKK',
+'KYYYYYYYYYYYK',
+'.KYYYKYKYYYK.',
+'..KYYYYYYYK..',
+'..KYYKPKYYK..',
+'.KKKKKKKKKKK.',
+'KWWWWWKWWWWWK',
+'KWGGGWKWVVVWK',
+'KWWWWWKWWWWWK',
+'KWGGWWKWVVWWK',
+'KKKKKKKKKKKKK']]
 ].map(a=>({id:a[0],n:a[1],d:a[2],c:a[3],g:a[4],k:a[5],goal:a[6],u:a[7],t:a[8],px:a[9]}));
-const BMAP=Object.fromEntries(BDG.map(b=>[b.id,b])),BGR=[['책','책 읽기'],['손','타자 솜씨'],['둘','둘이서'],['쪽지','쪽지'],['책갈피','명대사 책갈피'],['고양이','고양이 카드'],['모험','놀이'],['식당','고양이 식당'],['방탈출','서재 방탈출'],['텃밭','고양이 텃밭'],['배달','고양이 배달부'],['그림','둘이 그리기'],['놀이','룰렛과 복권'],['집','홈 꾸미기'],['날','특별한 때']];
+const BMAP=Object.fromEntries(BDG.map(b=>[b.id,b])),BGR=[['책','책 읽기'],['손','타자 솜씨'],['둘','둘이서'],['쪽지','쪽지'],['책갈피','명대사 책갈피'],['고양이','고양이 카드'],['모험','놀이'],['식당','고양이 식당'],['방탈출','서재 방탈출'],['텃밭','고양이 텃밭'],['배달','고양이 배달부'],['그림','둘이 그리기'],['우리책','둘이 쓰는 책'],['놀이','룰렛과 복권'],['집','홈 꾸미기'],['날','특별한 때']];
 /* 서버가 센 기록. 없으면(서버 적용 전) 뱃지 화면은 숨긴다. 서버만 아는 기록(BNS)을 아직 안 세어 주면 그 뱃지는 목록에서 뺀다 */
 let BSV=false,BST={me:[],mate:[],stats:null,mstats:null},BSEL=[],bst=0;
 const BNS=['xmas','newyear','lucky','sent','ncats','npapers'],bls=()=>BDG.filter(b=>!ON||!BNS.includes(b.k)||b.k in(BST.stats||{})),bid=a=>(a||[]).filter(id=>BMAP[id]).slice(0,3);
@@ -3644,7 +3686,7 @@ if(!ON)BSEL=bid(DISK.get('typing-badges'));
 /* 놀이 기록은 놀이 화면이 가진 것(TOY, MTOY)을 그대로 센다. fly 는 닿은 곳의 수라서 한 번도 날지 않았으면 0 */
 /* 책갈피는 뺄 수 있으니, 내 것은 가장 많았던 때를 기기에 적어 두어 얻은 뱃지가 사라지지 않게 한다 */
 function bmarks(t,o,m){const K=Object.keys(t.mark||{}),r={marks:K.length,mhero:new Set(K.map(k=>ALL[parseInt(k.slice(1))-1]?.hero).filter(Boolean)).size,mark2:K.filter(k=>o.mark?.[k]).length};if(m||!TRD)return r;const q='typing-marks-'+(isG?'g':'m'),D=DISK.get(q)||{};let up=0;for(const k in r){if(r[k]>(D[k]||0)){D[k]=r[k];up=1}r[k]=D[k]}if(up)DISK.set(q,D);return r}
-function bplays(m){const t=(m?MTOY:TOY)||TK0(),o=(m?TOY:MTOY)||TK0(),f=FID.filter(k=>t.fish[k]),s=SONG.filter(q=>t.songs[q.id]),fn=C.filter(c=>rknow(c.no,t).fan),rm=XR.filter(c=>t.cases[c.id]);return{fall:f.length,fleg:f.filter(k=>FSH[k][1]===3).length,songs:s.length,duet:s.filter(q=>o.songs[q.id]).length,fly:t.fly[0]?yzone(t.fly[1])+1:0,cases:CASE.filter(c=>t.cases[c.id]).length,fans:fn.length,fan2:fn.filter(c=>rknow(c.no,o).fan).length,rooms:rm.length,room2:rm.filter(c=>o.cases[c.id]).length,lastd:t.cases.xall?1:0,/* 한 사람은 달님 방, 한 사람은 갱순 방 */duo:XD.filter(q=>[['g','m'],['m','g']].some(([a,b])=>t.cases[q[a].id]&&o.cases[q[b].id])).length,harv:vgrown(t)?1:0,crops:vgrown(t),pals:vfriends(t),/* 그림은 둘이 함께 쓰므로 누구 것을 세든 같다 */pics:dwcount(),easel:t.easel?.k?1:0,stamp:pgot(t),town:PLK.filter(k=>!PLO[k][0]&&t.post?.[k]).length,post2:PLK.filter(k=>t.post?.[k]&&o.post?.[k]).length,...bmarks(t,o,m),crop2:VID.filter(k=>t.grow?.[k]&&o.grow?.[k]).length}}
+function bplays(m){const t=(m?MTOY:TOY)||TK0(),o=(m?TOY:MTOY)||TK0(),f=FID.filter(k=>t.fish[k]),s=SONG.filter(q=>t.songs[q.id]),fn=C.filter(c=>rknow(c.no,t).fan),rm=XR.filter(c=>t.cases[c.id]);return{fall:f.length,fleg:f.filter(k=>FSH[k][1]===3).length,songs:s.length,duet:s.filter(q=>o.songs[q.id]).length,fly:t.fly[0]?yzone(t.fly[1])+1:0,cases:CASE.filter(c=>t.cases[c.id]).length,fans:fn.length,fan2:fn.filter(c=>rknow(c.no,o).fan).length,rooms:rm.length,room2:rm.filter(c=>o.cases[c.id]).length,lastd:t.cases.xall?1:0,/* 한 사람은 달님 방, 한 사람은 갱순 방 */duo:XD.filter(q=>[['g','m'],['m','g']].some(([a,b])=>t.cases[q[a].id]&&o.cases[q[b].id])).length,harv:vgrown(t)?1:0,crops:vgrown(t),pals:vfriends(t),/* 그림은 둘이 함께 쓰므로 누구 것을 세든 같다 */pics:dwcount(),/* 둘이 쓴 책도 함께 쓰는 것이라 누구 것을 세든 같다 */...pncnt(),easel:t.easel?.k?1:0,stamp:pgot(t),town:PLK.filter(k=>!PLO[k][0]&&t.post?.[k]).length,post2:PLK.filter(k=>t.post?.[k]&&o.post?.[k]).length,...bmarks(t,o,m),crop2:VID.filter(k=>t.grow?.[k]&&o.grow?.[k]).length}}
 /* 기록 한 벌. 서버가 센 것에 화면이 아는 것(책, 카드, 소품, 배경, 홈)을 보탠다. m 이면 상대의 기록 */
 function bstat(m){const s=(m?BST.mstats:BST.stats)||{},his=b=>MATE?.books?.[b.id]||0,rd=m?his:readN,ot=m?readN:his,L=b=>b.stages.length,dn=BS.filter(b=>rd(b)>=L(b)),C=Object.entries((m?MATE?.cards:BAG.c)||{}).filter(([,c])=>c.n>0),n=(k,v)=>Math.max(+s[k]||0,m?0:v||0);
   return{ch:Math.max(n('ch'),BS.reduce((a,b)=>a+rd(b),0)),sec:n('sec'),cpm:s.cpm>600?0:n('cpm'),night:n('night'),morn:n('morn'),xmas:n('xmas'),newyear:n('newyear'),sent:n('sent'),ncats:n('ncats'),npapers:n('npapers'),spins:n('spins'),lucky:n('lucky'),boss:n('boss'),lotto:n('lotto'),win:n('win'),
@@ -3668,7 +3710,7 @@ function bstrip(m){const E=$('hbd'),two=btwo();if(m?!(two||BST.mate?.length):ON&
   E.hidden=false;E.disabled=!!m&&!two;E.onclick=()=>ach({mate:m});E.innerHTML=sel.length?sel.map(id=>bimg(id,true,2)).join(''):`${BIC}<span>업적 ${n}</span>`;E.setAttribute('aria-label',`${who}${sel.length?`뱃지 ${sel.map(id=>BMAP[id].n).join(', ')}`:`업적 ${n}개`}. 업적 보기`)}
 /* 새로 얻은 뱃지를 축하한다. 처음 한 번은 지금까지 얻은 것을 한데 알린다 */
 let BNEW=[],BFR=[];
-function bnew(){if(ON&&!BSV)return;const key='typing-badges-seen-'+(isG?'g':'m'),seen=DISK.get(key),st=bstat(),got=bls().filter(b=>bgot(b,st)||['모험','식당','방탈출','텃밭','그림','배달','책갈피'].includes(b.g)&&seen?.includes(b.id)).map(b=>b.id);
+function bnew(){if(ON&&!BSV)return;const key='typing-badges-seen-'+(isG?'g':'m'),seen=DISK.get(key),st=bstat(),got=bls().filter(b=>bgot(b,st)||['모험','식당','방탈출','텃밭','그림','배달','책갈피','우리책'].includes(b.g)&&seen?.includes(b.id)).map(b=>b.id);
   if(!seen){/* 다른 기기에서 이미 뱃지를 단 사람에게는 처음 인사를 되풀이하지 않는다 */DISK.set(key,got);if(got.length&&!BSEL.length)BNEW=['*'];return}
   const nw=got.filter(id=>!seen.includes(id));if(nw.length||seen.some(id=>!got.includes(id)))DISK.set(key,got);if(nw.length&&BNEW[0]!=='*')BNEW.push(...nw)}
 const exoff=()=>$('ex').classList.remove('on');
@@ -3691,7 +3733,7 @@ function ach(o={}){if(!o.keep){if(!on('ach'))ABACK=VISIT;AWHO=!!o.mate&&btwo();B
   $('ap').innerHTML=`<span>${m?you:me}의 서재</span>${[0,1,2].map(i=>sel[i]?`<button data-k="${sel[i]}" aria-label="${BMAP[sel[i]].n}, 문패에 단 뱃지">${bimg(sel[i],true,2)}</button>`:BNO).join('')}`;
   $('ag').innerHTML=(m||BSEL.length||!n?'':'<p>얻은 뱃지를 세 개까지 문패에 달 수 있어요</p>')+BGR.map(([g,t])=>{const G5=L.filter(b=>b.g===g);if(!G5.length)return'';return`<section style="--c:${BT[g]}"><h2>${t}<span>${G5.filter(b=>bgot(b,st)).length} / ${G5.length}</span></h2><ul>${G5.map(b=>{const y=bgot(b,st),w=sel.includes(b.id),f=bfmt(b,st[b.k]);return`<li><button class="${y?'o':'e'}${w?' w':''}" data-k="${b.id}" aria-label="${b.n}, ${y?w?'문패에 달았음':'얻음':`아직${f?`, ${f}`:''}`}">${bimg(b.id,y,3)}${!m&&BFV.includes(b.id)?'<em>새로</em>':''}<span>${b.n}</span>${w?'<small>문패에 달림</small>':y||!f?'':`<small>${f}</small>`}</button></li>`}).join('')}</ul></section>`}).join('');
   for(const e of[...$('ap').querySelectorAll('button'),...$('ag').querySelectorAll('button')])e.onclick=()=>{sfx('tap');bsee(e.dataset.k)};
-  if(!o.keep&&!on('ach')){exoff();show('ach')}$('ag').scrollTop=o.keep?y0:0;if(o.to)$('ag').querySelector(`[data-k=${o.to}]`)?.scrollIntoView({block:'center'})}
+  if(!o.keep&&!on('ach')){exoff();show('ach');pnask(()=>on('ach')&&!$('ex').classList.contains('on')&&ach({keep:1}))}$('ag').scrollTop=o.keep?y0:0;if(o.to)$('ag').querySelector(`[data-k=${o.to}]`)?.scrollIntoView({block:'center'})}
 $('abk').onclick=()=>{const v=ABACK;ABACK=false;home();if(v&&HOSTS)visit()};
 
 /* ===== 홈: 고양이 배치, 꾸미기, 놀러 가기 =====
@@ -5115,6 +5157,8 @@ desert:[h=>`사막 한가운데서 ${h} 우산을 폈다.`,h=>`${h} 탄 낙타�
 let PN=[],PNS=null,PW=null,PV=null,PO=null;/* PNS 서버가 준비됐는지(null 아직 모름), PW 쓰는 중, PV 읽는 중, PO 새 책 */
 const pnok=()=>!ON||PNS===true,pnget=id=>PN.find(b=>b.id===id),pnon=()=>['pnl','pnn','pnw','pnr'].some(on),pndone=()=>PN.filter(b=>b.d),pnfull=b=>b.l.length>=PNN;
 const pnset=L=>{PN=L||[];if(!ON)DISK.set('typing-pens',PN);return PN};if(!ON)PN=DISK.get('typing-pens')||[];
+/* 뱃지가 셀 것: 완성한 책과 주인공의 수. 서버에 묻기 전에도 알 수 있게 가장 많았던 때를 기기에 적어 둔다 */
+function pncnt(){const a=DISK.get('typing-pen-cnt')||[0,0],D=pndone(),b=[Math.max(a[0],D.length),Math.max(a[1],new Set(D.map(q=>q.h)).size)];if(b[0]>a[0]||b[1]>a[1])DISK.set('typing-pen-cnt',b);return{pens:b[0],penh:b[1]}}
 /* 서버에 묻는다. 아직 준비되지 않은 서버면 놀이를 감춘다 */
 let pnbz=false,pntm=0;async function pnsync(){clearTimeout(pntm);if(ON&&SE&&!document.hidden&&!pnbz){pnbz=true;const was=JSON.stringify(PN);try{const L=await rpc('typing_pens');PNS=true;if(!PNQ){pnset(L);if(was!==JSON.stringify(PN))pnfresh()}}catch(e){if(PNS===null&&e.message!=='LOGIN_REQUIRED'&&e.known!==undefined&&/typing_pens|schema|function/i.test(e.message||''))PNS=false}pnbz=false}if(pnon()&&!on('pnn')&&!on('pnr')){clearTimeout(pntm);pntm=setTimeout(pnsync,9000)}}
 const pnask=f=>{if(ON&&PNS===null)pnsync().then(()=>{if(PNS)f()})};
@@ -5131,17 +5175,68 @@ const PNO={churu:['.KKK..','KyyyK.','KyyyK.','KrrrK.','KrcrK.','KcccK.','KrcrK.'
 letter:['KKKKKKKKKKKKK','KcKcccccccKcK','KccKcccccKccK','KcccKcccKcccK','KccccKrKccccK','KcccKrrrKcccK','KccKccrccKccK','KcKcccccccKcK','KKKKKKKKKKKKK'],key:['.KKKK.......','KyyyyK......','KyKKyKKKKKKK','KyKKyyyyyyyK','KyyyyKKyKyyK','.KKKK.KyKyK.','.......K.K..'],book:['.KKKKKKKKKK','KrrrrrrrrrK','KrryyyyyrrK','KrrrrrrrrrK','KrryyyyrrrK','KrrrrrrrrrK','KrrrrrrrrrK','KrrrrrrrrrK','KwwwwwwwwwK','KKwwwwwwwwK','.KKKKKKKKKK'],
 door:['..KKKKKKK..','.KnnnnnnnK.','KnNNNnNNNnK','KnNNNnNNNnK','KnNNNnNNNnK','KnNNNnNNNnK','KnnnnnnnnnK','KnnnnnnnynK','KnNNNnNNNnK','KnNNNnNNNnK','KnNNNnNNNnK','KnNNNnNNNnK','KnnnnnnnnnK','KKKKKKKKKKK'],balloon:['..KKKK..','.KrrrrK.','KrwrrrrK','KrwrrrrK','KrrrrrrK','KrrrrrrK','.KrrrrK.','..KrrK..','...KK...','...K....','....K...','...K....','....K...'],crown:['K....K....K','KK..KyK..KK','KyKKyyyKKyK','KyyyyyyyyyK','KyryybyyryK','KyyyyyyyyyK','KKKKKKKKKKK']};
 /*낱말규칙*/
-/* [낱말들, 그림, 하늘에 뜨는지]. 한 글자 낱말은 말머리에 있을 때만 본다(특별, 모양 같은 말을 거르려고) */
-const PNK=[['츄르','churu'],['방울 종소리 종을 종이울',0],['국자 숟가락',1],['화살 활을',2],['별 별빛 별똥별','star',1],['수프 커피 코코아 차를',5],['성벽',6],['고래','calf'],['투구 갑옷',8],['돋보기 단서 탐정',9],['접시 요리',10],['달빛 초승달 보름달 달이 달을 달은',11,1],['우산',12],['사과 과일',13],['등불 촛불 램프 등대 불빛',14],['거북',15],['만두 호빵','mandu'],['선물 상자',17],['우체통','postbox'],['모자',25],['달걀 알을 알이 알에서',26],['메달 상장',27],['냄비 국물',28],['가방 짐을',29],['밥 밥그릇 떡국 밥을',30],['천막 서커스',31],['유령 귀신','ghost'],['기차',33],['공룡','dino'],['피라미드',37],['인형 곰',39],['잠수함',40],['단추',41],['지렁이 벌레','worm'],['부엉이 올빼미','owl'],['쥐 생쥐','mouse'],['오리','duck'],['갈매기','gull'],['비둘기','pigeon'],['까치 새가 새는 새를 참새','magpie',1],['토끼','bunny'],['마술 마법','magic'],['달팽이','snail'],['먼지','dust'],['케이크 생일','cake'],['실타래 털실','yarn'],['용이 용은 용을 용의 드래곤','drake'],['강아지 멍멍','puppy'],['문어','octo'],['연필','pencil'],['소시지','sosage'],['선인장','cactus'],['낙타','camel'],['설인 눈사람','yeti'],['무당벌레','lady'],['양이 양을 양떼 양은','sheep'],['나비','butter',1],['빵 빵을 과자 쿠키','bag'],['생선 물고기','fish'],['꽃 꽃밭 꽃을 꽃이 장미','flower'],['편지 쪽지','letter'],['열쇠','key'],['책 책을 책이 책장 책에','book'],['문을 문이 문고리 문앞 문틈 대문','door'],['풍선','balloon',1],['왕관 왕이 왕의 임금 공주 왕자','crown']]
-.map(([w,k,u])=>[new RegExp(w.split(' ').map(x=>x.length<3?`(?:^|[^가-힣])${x}${x.length<2?'(?=$|[^가-힣]|[이가은는을를의에도와과])':''}`:x).join('|')),k,u]);
-const PNB=[['room',/서재|방 ?안|집 ?안|부엌|거실|침대|책장/],['jungle',/숲|나무 ?(위|밑|아래|사이)/],['sea',/바다|바닷|파도|해변|모래사장|(^|[^가-힣])섬/],['snow',/눈밭|눈 ?나라|얼음|눈 ?덮/],['cloud',/구름 ?(위|속|나라)|하늘 ?(위|나라)|날아올/],['castle',/성문|성 ?(앞|안)|궁전/],['moon',/달나라|우주|로켓/],['desert',/사막/],['candy',/과자 ?나라|과자로|케이크 ?산/],['town',/마을|골목|시장|(^|[^가-힣])길(에|을|가|모)/]];
-const PNW=[['no',/그쳤|그치|개었|갰다|맑(은|았|아)|멎/],['rain',/(^|[^가-힣])비(가|를|는| 오| 내|에)|빗방울|빗속|빗소리|소나기|장마/],['snow',/눈이 ?(펑|내|오|왔|와|쌓|소복)|눈송이|함박눈|첫눈/]],PNZ=[['night',/(^|[^가-힣])밤(이|에|하|새|마|중|은|,|\s|$)|한밤|어두|캄캄|달빛|별빛|깜깜/],['eve',/노을|저녁|해 ?질|해가 ?(지|졌)/],['day',/아침|한낮|점심|해가 ?(떴|뜨)|햇살|햇빛/]];
-const PNA=[['run',/뛰|달려|달렸|달리|쫓|도망/],['zz',/잠이|잠들|잠을|졸(았|려|음)|쿨쿨|하품|꿈/],['cry',/울(었|고|먹|음)|눈물|훌쩍|슬(프|펐|퍼)|엉엉/],['joy',/웃|하하|깔깔|신나|신났|춤|노래|만세|야호/],['ex',/깜짝|놀라|놀랐|헉|앗|으악/],['love',/사랑|좋아|안아|안았|껴안|고마|뽀뽀|친구/],['cold',/무서|무섭|덜덜|떨(었|려)|추(웠|워)|추운/],['mad',/화가|화난|화를|씩씩|삐(졌|쳤)/],['bang',/쿵|쾅|우당탕|펑!|와장창|천둥/],['shine',/반짝|빛났|빛나|눈부/],['eat',/먹(었|는|고|자)|냠|한입|꿀꺽/],['hide',/숨(었|어|은)|사라/]];
+/* 늘 쓰는 낱말의 그림 (먹을 것, 탈것, 동물, 집 안 물건) */
+Object.assign(PNO,{bike:['.........KKK...','..KKKK...K.KK..','...KK....KK....','...KrKKKKKr....','..KKrKrrrKrKK..','.KssKrKKrKKrsK.','KsKKsrKrKKsKrsK','KsKKKrrKKKsKKsK','KsKKsKKK.KsKKsK','.KssK.....KssK.','..KK.......KK..'],
+car:['...KKKKKKK...','..KxxxKxxxK..','.KxwxxKxwxxK.','KrrrrrKrrrrrKK','KrrrrrrrrrrryK','KrrrrrrrrrrrrK','KrKKKrrrrKKKrK','KKsSsKKKKsSsKK','.KKKK....KKKK.'],
+boat:['......K......','.....KKK.....','....KwKcK....','...KwwKccK...','..KwwwKcccK..','.KwwwwKccccK.','KKKKKKKKKKKKK','.....KnK.....','KKKKKKKKKKKKK','KnnnnnnnnnnnK','.KnNNNNNNNnK.','..KKKKKKKKK..'],
+plane:['......KK.....','.....KwwK....','KK...KwwK....','KbK..KwwK..KK','KbbKKKwwKKKwwK','KwwwwwwwwwwwxK','KbbKKKwwKKKwwK','KbK..KwwK..KK','KK...KwwK....','.....KwwK....','......KK.....'],
+noodle:['.........KK.K','........KnKnK','.......KnKnK.','..KyKyKnKnK..','.KyyyyyyyyyyK','KyycccyyryyyyK','KyycccygggyyyK','KKKKKKKKKKKKKK','KrrwrrrwrrrwrK','.KrrrrrrrrrrK.','..KrrrrrrrrK..','...KKKKKKKK...'],
+pizza:['.KKKKKKKKKKK.','KnnnnnnnnnnnK','KooooooooooooK','.KyrryyyyygyK','..KrryyrryyK.','...KyygrryK..','...KyyyyyyK..','....KyrryK...','....KyrryK...','.....KyyK....','......KK.....'],
+chick:['....KKKKK....','..KKooooKKK..','.KofooooooK..','KofooooooonK.','KoooooooonnK.','KooooooonnnK.','.KooooonnnK..','..KKnnnnKKK..','....KKKKwwKK.','.......KKwwwK','........KwKwK','.........K.K.'],
+icecream:['....KKKK...','..KKppppKK.','.KpwppppppK','.KppppppppK','KKppppppppKK','KccKccccKccK','KKKcKccKcKKK','..KonooonK.','..KoonnooK.','...KonnoK..','...KoonoK..','....KooK...','.....KK....'],
+berry:['...KgKgK...','.KKggGggKK.','KgGgKgKgGgK','KKrKrrrKrKK','KrrrrcrrrrK','KrcrrrrrcrK','KrrrrcrrrrK','.KrcrrrcrK.','.KrrrcrrrK.','..KrrrrrK..','...KrrrK...','....KKK....'],
+orange:['.....KKKK..','....KgGgK..','..KKKGKKK..','.KoooKoooK.','KoyyooooooK','KoyooooooooK','KooooooooooK','KoooooooonoK','KooooooonoK','.KoooonnoK.','..KKKKKKK..'],
+milk:['..KKKKKK..','..KwwwwK..','..KKKKKK..','.KbbbbbbK.','KbbbbbbbbK','KKKKKKKKKK','KwwwwwwxxK','KwwbbwwxxK','KwbbbbwxxK','KwbbbbwxxK','KwwbbwwxxK','KwwwwwwxxK','KKKKKKKKKK'],
+carrot:['.......KgK.K','......KgKKgK','....KKKggggK','...KooKgKKK.','..KoooooK...','..KonoooK...','.KoooonoK...','.KoonooK....','KoooooK.....','KonooK......','KooKK.......','KKK.........'],
+mush:['...KKKKKK...','.KKrrrrrrKK.','KrrwwrrrrrrK','KrrwwrrwwrrK','KrrrrrrwwrrK','KwrrrrrrrrwK','KKKKKKKKKKKK','...KccccK...','...KcccfK...','...KcccfK...','...KKKKKK...'],
+tree:['....KKKKK....','..KKgggggKK..','.KgggggggggK.','KggwggggggggK','KgggggggGgggK','KggggggggggGK','KgGggggggGgGK','.KgGGgggGGGK.','..KKKGGGKKK..','....KnnNK....','....KnnNK....','....KnnNK....','...KnnnNNK...','...KKKKKKK...'],
+sprout:['.KKK...KKK.','KggGK.KggGK','KgggGKgggGK','.KgggKggGK.','..KKKgKKK..','....KgK....','KKKKKgKKKKK','KooooooooonK','KKKKKKKKKKK','.KooooonnK.','.KooooonnK.','..KooonnK..','..KKKKKKK..'],
+leaf:['......K....','..K..KoK..K.','.KoKKoooKKoK','.KooooroooooK','..KoooroooK.','KKKooorooKKK','KooroorooroK','.KoorrrrooK.','..KooorooK..','...KKKrKK...','.....KrK....','......KrK...','......KK....'],
+heart:['..KKK..KKK..','.KrrrKKrrrK.','KrwwrrrrrrrK','KrwrrrrrrrrK','KrrrrrrrrrrK','KrrrrrrrrrrK','.KrrrrrrrrK.','..KrrrrrrK..','...KrrrrK...','....KrrK....','.....KK.....'],
+clock:['.KKK...KKK.','KoooKKKoooK','KoKKyyyKKoK','KKyywwwyyKK','KyywwKwwyyK','KywwwKwwwyK','KywwwKwwwyK','KywwwKKKwyK','KyywwwwwyyK','.KyywwwyyK.','.KKKyyyKKK.','KnK.KKK.KnK','KK.......KK'],
+phone:['.KKKKKKK.','KBBBBBBBK','KBxxxxxBK','KBxrxrxBK','KBrrrrrBK','KBrrrrrBK','KBxrrrxBK','KBxxrxxBK','KBxxxxxBK','KBxxxxxBK','KBBBBBBBK','KBBBwBBBK','.KKKKKKK.'],
+camera:['...KKKKK.....','.KKKwwwKKKKK.','KSSKKKKKSSrSK','KsssssssssssK','KvvvKKKKKvvvK','KvvKxxxxxKvvK','KvvKxwxxbKvvK','KvvKxxxxbKvvK','KvvKxxbbbKvvK','KvvvKKKKKvvvK','KsssssssssssK','.KKKKKKKKKKK.'],
+sofa:['..KKKKKKKKKK..','.KttttttttttK.','.KtttttttttTK.','KKKttttttttKKK','KttKtttttTKttK','KttKKKKKKKKttK','KttKttttttKttK','KttKTTTTTTKttK','KttttttttttttK','KTTTTTTTTTTTTK','KKKKKKKKKKKKKK','.KnK......KnK.','.KKK......KKK.'],
+pillow:['.KKK......KKK.','KwwwKKKKKKwwwK','KwwwwwwwwwwwwK','.KwwwwwwwwwwK.','KKKKKKKKKKKKKK','KvvvpvvvvpvvvK','KvvpppvvpppvvK','KvvvpvvvvpvvvK','KvvvvvvvvvvvvK','KvpvvvvpvvvvpK','KpppvvpppvvppK','KKKKKKKKKKKKKK'],
+sock:['....KKKKKKK','....KwwwwwK','....KKKKKKK','....KrrrrrK','....KwwwwwK','....KrrrrrK','...KKwwwwwK','.KKrrrrrrrK','KwwwwwwwwKK','KrrrrrrKKK.','KrrrrKK....','.KKKK......'],
+shoe:['.KKKKKKK.....','.KyyyyyK.....','.KKKKKKK.....','.KyyyyyK.....','.KywyyyK.....','.KywyyyK.....','.KyyyyyKKKK..','.KyyyyyyyyyK.','.KyyyyyyyyyyK','KKKKKKKKKKKKK','KooooooooooooK','KKKKKKKKKKKKK'],
+scarf:['...KKKKKKK...','.KKrwrrwrrKK.','KrrwKKKKKwrrK','KrwrK...KrwrK','KrrwKKKKKwrrK','.KKrwrrwrrKK.','...KKrrKKKK..','...KrwrrK....','...KwwwwK....','...KrwrrK....','...KwwwwK....','...KKKKKK....','...KwKwKwK...','....K.K.K....'],
+glasses:['.KKK.....KKK.','K...........K','KKKKK...KKKKK','KxxxxK.KxxxxK','KxwwxxKxwwxxK','KxwxxxKxwxxxK','KxxxxxKxxxxxK','.KxxxK.KxxxK.','..KKK...KKK..'],
+crayon:['.........KK.','........KrrK','.......KrrrK','......KKrrK.','.....KrKKK..','....KprrK...','...KprKrK...','..KprKrK....','.KprrrK.....','KKprrK......','KrKKK.......','KKK.........'],
+guitar:['..........KKK','.........KnyK','........KnKK.','.......KNK...','.KKK..KNK....','KoooKKNKKK...','KoooooKoooK..','KooooKNKooK..','.KoooNKooooK.','KooocKoooooK.','KoccooooooK..','KooooooKKK...','.KKoooK......','...KKK.......'],
+ball:['...KKKKK...','.KKrwwwbKK.','.KrrwwwbbK.','KrrrwwwbbbK','KrrrwwwbbbK','KyyyyKwgggK','KyyyoooggK.','KyyyooogggK','.KyyoooggK.','.KKyoooKKK.','...KKKKK...'],
+kite:['.....KK.....','....KrbK....','...KrrbbK...','..KrrrbbbK..','.KrrrrbbbbK.','KKKKKKKKKKKK','.KyyyyggggK.','..KyyygggK..','...KyyggK...','....KygK....','.....KK.....','......K.....','....rrKrr...','.....K......','....K.......','...yyKyy....','......K.....'],
+rainbow:['.....rrrrrrr.....','...rrooooooorr...','..roooyyyyyooor..','.rooyyygggyyyoor.','.royyggbbbggyyor.','rooyggbbbbbggyoor','royygbbvvvbbgyyor','royggbvv.vvbggyor','wwwwwvv...vvwwwww','wwwwwww...wwwwwww','.wwwww.....wwwww.'],
+cloud:['.....KKKK.....','...KKwwwwKK...','.KKwwwwwwwwKK.','KwwwwwwwwwwwwK','KwwwwwwwwwwwwK','KxwwwwwwwwwwxK','.KxxxxxxxxxxK.','..KKKKKKKKKK..'],
+frog:['..KKK...KKK..','.KwwwKKKwwwK.','.KwKwgggwKwK.','.KwwwgggwwwK.','KgggggggggggK','KgpgKgggKgpgK','KggggKKKggggK','.KgggcccgggK.','KgGgcccccgGgK','KgGgcccccgGgK','KKKKKKKKKKKKK'],
+fox:['KK.........KK','KoK.......KoK','KonK.....KnoK','KoooKKKKKoooK','KoooooooooooK','KooKoooooKooK','KwooooooooowK','KwwwwoKowwwwK','.KwwwwwwwwwK.','..KooowooooK.','..KoowwwooKKK','..KoowwwooKowK','..KKKKKKKKKKK.'],
+penguin:['...KKKKKK...','..KBBBBBBK..','.KBwwBBwwBK.','.KBwKwwKwBK.','.KBwwooywBK.','.KBpwwwwpBK.','KBBwwwwwwBBK','KBKwwwwwwKBK','KBKwwwwwwKBK','.KKwwwwwwKK.','..KBwwwwBK..','..KooKKooK..','..KKK..KKK..'],
+deer:['K.K.......K.K','KnK.......KnK','.KnKK...KKnK.','..KnnK.KnnK..','KKKKnnnnnKKKK','KnfKnnnnnKfnK','.KKnnnnnnnKK.','..KnKnnnKnK..','..KnnnnnnnK..','..KpncccnpK..','...KcKKKcK...','...KcccccK...','....KKKKK....'],
+crow:['....KKKK......','...KBBBBK.....','..KBwKBBBK....','KKKBBBBBBK....','KoooKBBBBBKK..','.KKKBBBBBBBBK.','...KBBSSBBBBBK','...KBBBSSBBKKK','....KBBBBBK...','.....KKKKK....','.....K..K.....','....KK.KK.....'],
+robot:['......r......','......K......','..KKKKKKKKK..','.KsssssssssK.','KKsKKKsKKKsKK','KSsKyKsKyKsSK','KKsKKKsKKKsKK','.KssswKwKssK.','..KKKKKKKKK..','.KKbbbbbbbKK.','KsKbbyrgbbKsK','KsKbbbbbbbKsK','.K.KKKKKKK.K.','...KSK.KSK...','...KKK.KKK...'],
+chest:['..KKKKKKKKKK..','.KnnynnnnynnK.','KnnnynnnnynnnK','KNNNynnnnyNNNK','KKKKKKKKKKKKKK','KywyyoyywyyoyK','KKKKKKyyKKKKKK','KnnnyKyyKynnnK','KnnnynKKnynnnK','KnnnynnnnynnnK','KNNNyNNNNyNNNK','KKKKKKKKKKKKKK'],
+sword:['..........KKK','.........KwsK','........KwsK.','.......KwsK..','......KwsK...','.KK..KwsK....','KyyKKwsK.....','.KyyKsK......','..KyyK.......','.KnKyyK......','KnKKKyyK.....','KKK..KK......'],
+map:['KKKK.....KKKK','KcccKKKKKcccK','KccccKccccccK','KcgggKcccrcrK','KcgggKccccrcK','KccccKcccrcrK','KcbbcKcrccccK','KbbbbrcKccccK','KbbccKcccccbK','KcccKKKKKcccK','KKKK.....KKKK'],
+mirror:['...KKKKK...','.KKyyyyyKK.','.KyyKKKyyK.','KyyKxxxKyyK','KyKxwwxxKyK','KyKxwxxxKyK','KyKxxxxbKyK','KyyKxxbKyyK','.KyyKKKyyK.','.KKyyyyyKK.','...KKoKK...','....KoK....','....KoK....','....KKK....'],
+broom:['....KnK.....','....KnK.....','....KnK.....','....KnK.....','....KnK.....','...KKnKK....','..KrrrrrK...','..KyoyyoK...','.KyyoyoyyK..','.KyoyyyoyK..','KyyoyoyyoyK.','KyoyyyoyyyK.','KKKKKKKKKKK.'],
+rock:['.....KKKK....','...KKsssSK...','..KsssssSSK..','.KsswsssssSK.','.KswsssssSSK.','KsssssSsssSSK','KssssssSSsSSK','KsSssssssSSSK','KKKKKKKKKKKKK'],
+fire:['......K......','.....KoK.....','....KooK.K...','...KoooKKoK..','..KoooooooK..','.KoooyyoooK..','.KooyyyyoooK.','.KooywwyyooK.','.KooywwwyoK..','KKKKKKKKKKKKK','KnNnnnKnnnNnK','KKKKKKKKKKKKK'],
+candy:['KK..KKKK..KK.','KpKKppwwKKpK.','KppKwppppKppK','.KpKwwppwKpK.','KppKpwwppKppK','KpKKppwwKKpK.','KK..KKKK..KK.'],
+choco:['.KKKKKKKKKK.','KNnNNnNNnNNK','KNNNNNNNNNNK','KKKKKKKKKKKK','KNnNKNnNKNnK','KrrrrrrrrrrK','KryyyyyyyyrK','KrrrrrrrrrrK','KrwrrwrrwrrK','KrrrrrrrrrrK','.KKKKKKKKKK.'],
+rice:['.....KKK.....','....KwwwK....','...KwwwwwK...','..KwwwwwwwK..','..KwwwwwwwK..','.KwwwwwwwwwK.','.KwwKKKKKwwK.','KwwwKGGGKwwwK','KwwwKGGGKwwwK','KwwwKGGGKwwwK','.KKKKKKKKKKK.'],
+bus:['.KKKKKKKKKKKKK.','KgggggggggggggK','KgKKKKKKKKKKKKK','KgKxxKxxKxxKxxK','KgKxwKxwKxwKxwK','KgKKKKKKKKKKKKK','KwwwwwwwwwwwwwK','KgggggggggggggK','KgKKKgggggKKKgK','KKsSsKKKKKsSsKK','.KKKK.....KKKK.'],
+ring:['....KKKKK....','...KxwxxbK...','...KKxxbKK...','....KKbKK....','...KKyKyKK...','..KyyK.KyyK..','.KyK.....KyK.','.KyK.....KoK.','.KyK.....KoK.','..KyyK.KooK..','...KKyyyKK...','.....KKK.....']});
+/* [낱말들, 그림, 하늘에 뜨는지]. 한 글자 낱말은 말머리에 있을 때만 본다(특별, 모양 같은 말을 거르려고). 모자!라란 은 뒤에 라, 란 이 오면 아니라는 뜻이고, 밑줄은 띄어 써도 붙여 써도 된다는 뜻 */
+const PNK=[['츄르','churu'],['방울 종소리 종을 종이울',0],['국자 숟가락',1],['화살 활을',2],['별 별빛 별똥별','star',1],['수프 커피 코코아 홍차 녹차 찻잔 차를_마 차를_한',5],['성벽',6],['고래','calf'],['투구 갑옷',8],['돋보기 단서 탐정',9],['접시 요리',10],['달빛 초승달 보름달 달이 달을 달은',11,1],['우산',12],['사과!했하드할 과일',13],['등불 촛불 램프 등대 불빛',14],['거북',15],['만두 호빵','mandu'],['선물 상자',17],['우체통','postbox'],['모자!라란랄람랐',25],['달걀 알을 알이 알에서',26],['메달 상장',27],['냄비 국물',28],['가방 배낭 짐을',29],['밥 밥그릇 떡국 밥을',30],['천막 서커스',31],['유령 귀신','ghost'],['기차',33],['공룡','dino'],['피라미드',37],['인형 곰',39],['잠수함',40],['단추',41],['지렁이 벌레','worm'],['부엉이 올빼미','owl'],['쥐 생쥐','mouse'],['오리','duck'],['갈매기','gull'],['비둘기','pigeon'],['까치!발집 참새 새가 새를 작은_새','magpie',1],['토끼','bunny'],['마술 마법','magic'],['달팽이','snail'],['먼지','dust'],['케이크 생일','cake'],['실타래 털실','yarn'],['용이 용은 용을 용의 드래곤','drake'],['강아지 멍멍','puppy'],['문어','octo'],['연필','pencil'],['소시지','sosage'],['선인장','cactus'],['낙타','camel'],['설인 눈사람','yeti'],['무당벌레','lady'],['양이 양을 양떼 양은','sheep'],['나비','butter',1],['빵 빵을 과자 쿠키','bag'],['생선 물고기','fish'],['꽃 꽃밭 꽃을 꽃이 장미','flower'],['편지 쪽지','letter'],['열쇠','key'],['책 책을 책이 책장 책에','book'],['문을 문이 문고리 문앞 문틈 대문','door'],['풍선','balloon',1],['왕관 왕이 왕의 임금 공주 왕자','crown'],['자전거','bike'],['자동차 택시 운전 차를_타 차에_타','car'],['버스 전차','bus'],['돛단배 조각배 해적선 나룻배 종이배 배를_타 배에_몰래 배에_탔 배에_올 뱃머리 돛','boat'],['비행기','plane',1],['라면 국수 짜장면 우동 떡볶이','noodle'],['피자','pizza'],['치킨 닭다리 통닭','chick'],['아이스크림 빙수','icecream'],['딸기','berry'],['귤 오렌지','orange'],['우유','milk'],['당근','carrot'],['버섯','mush'],['나무!라란랄람 소나무 떡갈나무 나뭇가지','tree'],['새싹 화분 씨앗','sprout'],['낙엽 단풍 나뭇잎','leaf'],['하트','heart'],['시계 자명종','clock'],['전화 휴대폰 핸드폰','phone'],['사진 카메라','camera'],['소파 의자','sofa'],['이불 베개','pillow'],['양말','sock'],['신발 장화 구두 운동화','shoe'],['목도리 장갑','scarf'],['안경','glasses'],['크레용 색연필 크레파스','crayon'],['기타 악기','guitar'],['공 축구 비치볼','ball'],['연을 연날리 연줄 방패연','kite',1],['무지개','rainbow',1],['구름','cloud',1],['개구리 두꺼비 개굴','frog'],['여우!비','fox'],['펭귄','penguin'],['사슴','deer'],['까마귀','crow'],['로봇 로보트','robot'],['보물','chest'],['칼 검을','sword'],['지도!자','map'],['거울','mirror'],['빗자루 청소','broom'],['돌 돌멩이 바위','rock'],['모닥불 불씨 장작 난로','fire'],['사탕 젤리','candy'],['초콜릿 초코','choco'],['주먹밥 김밥 도시락','rice'],['반지 보석','ring']]
+.map(([w,k,u])=>[new RegExp(w.split(' ').map(z=>{const[a,n]=z.split('!'),x=a.replace(/_/g,' ?')+(n?`(?![${n}])`:'');return a.length<3||n||/_/.test(a)?`(?:^|[^가-힣])${x}${a.length<2?'(?=$|[^가-힣]|[이가은는을를의에도와과])':''}`:x}).join('|')),k,u]);
+const PNB=[['room',/서재|방 ?안|집 ?안|(^|[^가-힣])집(에|으로)( |서)|현관|부엌|거실|침대|이불 ?속|소파|책장(?! ?을 ?넘|을 ?덮|이 ?(넘|덮))/],['jungle',/숲|나무 ?(위|밑|아래|사이)/],['sea',/바다|바닷|파도|해변|모래사장|(^|[^가-힣])섬(?!뜩|세|광)/],['snow',/눈밭|눈 ?나라|얼음 ?(나라|위|강|호수|동굴|성|문)|빙판|눈 ?덮/],['cloud',/구름 ?(위|속|나라)|하늘 ?(위|나라)|날아올/],['castle',/성문|(^|[^가-힣])성(에| ?앞| ?안)|궁전/],['moon',/달나라|우주|로켓/],['desert',/사막/],['candy',/과자 ?나라|과자로 ?(만|된|지)|케이크 ?산/],['town',/마을|동네|골목|시장|놀이터|가게|(^|[^가-힣])길(에서|가|거리|모)/]];
+const PNW=[['no',/(^|[^가-힣])(비|눈|눈보라|소나기|빗소리|빗방울)[^가-힣]?[^.!?]*(그쳤|그치|멎)|날이 ?(개|갰)|(^|[^가-힣])갰다|개었|(하늘|날)[^.!?]*맑/],['rain',/(^|[^가-힣])비(가|를|는| 오| 내|에)|빗방울|빗속|빗소리|소나기|장마/],['snow',/눈이 ?(펑|내|오|왔|와|쌓|소복)|눈송이|눈보라|함박눈|첫눈/]],PNZ=[['night',/(^|[^가-힣])밤(이|에|하|새|마|중|은|,|\s|$)|한밤|어두|어둠|캄캄|달빛|별빛|깜깜/],['eve',/노을|저녁|해 ?질|해가 ?(지|졌)/],['day',/아침|한낮|대낮|점심|해가 ?(떴|뜨)|햇살|햇빛/]];
+const PNA=[['run',/뛰|달려|달렸|달리|쫓|도망/],['zz',/잠이|잠들|잠을|낮잠|늦잠|졸(았|려|음|리)|쿨쿨|하품|꿈(?!틀|쩍|지)/],['cry',/울(었|고|먹|음)|눈물|훌쩍|슬(프|펐|퍼)|엉엉|서러/],['joy',/(^|[^갸이])웃|하하|깔깔|신나|신났|신이 ?(나|났)|기뻐|기뻤|행복|즐거|(^|[^가-힣])춤|엉덩이춤|노래|만세|야호|박수/],['ex',/깜짝|놀라|놀랐|헉|(^|[^가-힣])앗|으악/],['love',/사랑|좋아(했|해|하)|안아 ?(주|줬)|안았|껴안|고마|뽀뽀|(^|["'.,] ?|[이가도무] |많이 )보고 ?싶|손을 ?(꼭 ?)?잡/],['cold',/무서|무섭|덜덜|떨(었|려)|추(웠|워)|추운|춥/],['mad',/화가 ?(나|났|난|잔뜩|치)|화났|화난|화를 ?(내|냈|낸)|씩씩(거|대)|삐(졌|쳤|져(?!나))/],['bang',/쿵|쾅|우당탕|펑!|와장창|천둥/],['shine',/반짝|빛났|빛나|눈부/],['eat',/(^|[^까])먹(었|는|고|자|을)|냠|한입|꿀꺽/],['hide',/(^|[^가-힣])숨(었|어 |어서|은 )|사라(졌|진|지|져)/]];
 const PNC=new RegExp('(콩|나물|탱자|유자|아기|달님|갱순)(?=이|가|은|는|을|를|의|도|와|과|에|야|아|랑|하|한|만|께|네|[^가-힣]|$)','g');
 /*낱말규칙끝*/
 /* 첫 줄부터 n 줄까지 읽은 뒤의 무대. ex 는 지금 쓰고 있는 줄 */
 function pnstage(b,n,ex){const L=b.l.slice(0,n).map(q=>q[0]);if(ex)L.push(ex);const s={bg:b.p,w:'',z:'',c:[pnh(b.h)],o:[],a:{},say:false,i:L.length};L.forEach((t,i)=>{for(const[k,r]of PNB)if(r.test(t)){if(k!==s.bg)s.mv=i;s.bg=k;break}for(const[k,r]of PNW)if(r.test(t)){s.w=k==='no'?'':k;break}for(const[k,r]of PNZ)if(r.test(t)){s.z=k==='day'?'':k;break}
-    const who=[...t.matchAll(PNC)].map(m=>m[1]);for(const w of who){s.c=s.c.filter(x=>x!==w||x===s.c[0]);if(!s.c.includes(w))s.c.push(w)}while(s.c.length>4)s.c.splice(1,1);const o=PNK.filter(q=>q[0].test(t));if(o.length)s.o=o.slice(0,3).map(q=>[q[1],q[2]]);
+    const who=[...t.matchAll(PNC)].map(m=>m[1]);for(const w of who){s.c=s.c.filter(x=>x!==w||x===s.c[0]);if(!s.c.includes(w))s.c.push(w)}while(s.c.length>4)s.c.splice(1,1);const o=PNK.map(q=>[t.search(q[0]),q]).filter(q=>q[0]>=0).sort((a,b)=>a[0]-b[0]);if(o.length)s.o=o.slice(0,3).map(q=>[q[1][1],q[1][2]]);/* 글에 나온 차례대로 셋까지 */
     if(i===L.length-1){s.f=who.length?who[who.length-1]:s.c[0];for(const[k,r]of PNA)if(r.test(t))s.a[k]=1;s.say=/["']/.test(t)}});return s}
 const PNI={},pnim=k=>{if(PNI[k])return PNI[k];const R=typeof k==='number'?PSYM[k][0]:PNO[k]||PSPR[k],P=typeof k==='number'?{...PSP,K:INK}:POP,w=Math.max(...R.map(r=>r.length)),v=document.createElement('canvas'),g=v.getContext('2d');v.width=w+2;v.height=R.length+2;/* 테두리 없는 그림에는 검은 테두리를 둘러 배경과 떨어지게 한다 */if(!R.some(r=>/^\.*K|K\.*$/.test(r))||PSPR[k]){g.fillStyle=INK;R.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')for(const[a,b]of[[0,1],[2,1],[1,0],[1,2]])g.fillRect(x+a,y+b,1,1)}))}R.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.'){g.fillStyle=P[c]||INK;g.fillRect(x+1,y+1,1,1)}}));return PNI[k]=v};
 const pnman=n=>n==='달님'?G[0]:n==='갱순'?M[0]:HERO[n][0];
