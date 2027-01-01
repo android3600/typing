@@ -2657,7 +2657,22 @@ const WLIST=[
 ['jarc','n','동전 모으는 병',10,'콩','「그건 가짜입니다」 하루에 한 닢씩',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,9);K.g(x,y,'.NNNN./cWccbc/cW..bc/cYYOYc/cOYYYc/cYYOYc/cYOYYc/cccccc'.replace('..','bb'));K.o();if(q.f){K.a(x+4,y+3,1,3,'#fff');K.a(x+3,y+4,3,1,'#fff')}}],
 ['clockn','n','태엽 시계 목걸이',8,'콩','「그건 가짜입니다」 느려도 하루 두 번은 맞아요',2,(K,q)=>{const o={cut:[6,9],dup:[5,10]};if(q.lay){K.m('....NCCKCCCN..../....NNNNNNNN....',0,o);return K.o()}const y=Math.min(0,q.b-7);K.m('....NNNNNNNN..../....NCCCCCCN..../....NCCKCCCN..../'+(q.f?'....NCCKCCCN..../....NCCCKKCN....':'....NCCKKKCN..../....NCCCCCCN....')+'/....NNNYYNNN....',y,o);K.o()}],
 ['combm','n','인어의 빗',5,'나물','「그건 가짜입니다」 털이 조금 끼어 있어요',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,9);K.g(x,y,'TTTTT/TU.../TTTTT/TU.../TTTTT/TU.../TTTTT/TU.../TTTTT');K.o();K.a(x+3,y+1,1,3,'#f6d6b2')}],
-['rbscarf','n','무지개 목도리',6,'유자','「내일은 이상하게 맑음」 땅에서 걷어 왔어요',1,(K,q)=>{if(q.lay){K.m('..PPPPPPPPPPPP../...YYYYYYYYYY.../...gggggggggg...',0);return K.o()}K.m('..PPPPPPPPPPPP../..YYYYYYYYYYYY../...gggggggggg.../...bbbbbbbbbb.../....PYgbT......./....PYgbT......./....PYgbT.......',0,{cut:[9,10]});K.o()}]
+['rbscarf','n','무지개 목도리',6,'유자','「내일은 이상하게 맑음」 땅에서 걷어 왔어요',1,(K,q)=>{if(q.lay){K.m('..PPPPPPPPPPPP../...YYYYYYYYYY.../...gggggggggg...',0);return K.o()}K.m('..PPPPPPPPPPPP../..YYYYYYYYYYYY../...gggggggggg.../...bbbbbbbbbb.../....PYgbT......./....PYgbT......./....PYgbT.......',0,{cut:[9,10]});K.o()}],
+['eggh','h','발 달린 달걀',7,'나물','「이건 무슨 줄인가요」 뒤뚱뒤뚱, 내려올 생각이 없어요',2,(K,q)=>{K.m('.......CC......./......CCCC....../.....LCCCCC...../.....CCCCCC...../.....CKCCKC...../.....pCCCCp...../......CCVV....../'+(q.f?'.....OO..O......':'......O..OO.....'),-9,{cut:[1,14],dup:[1,14]});K.o()}],
+['queh','h','물음표 하나',6,'아기','「오늘부터 왜요 금지」 궁금한 게 있을 때 떠올라요',2,(K,q)=>{K.m('.....YYYYY....../....YL...YO...../.........YO...../.......YYO....../.......YO......./................/.......YO.......',q.f?-11:-10,{cut:[1,14],dup:[1,14]});K.o()}],
+['capr','h','거꾸로 쓴 모자',6,'콩','「오늘부터 왜요 금지」 왜 거꾸로인지 아무도 안 물어요',1,K=>{K.m('...CCCCCCCCCtttt/...MMLMMMMMMt.../...tMMMMMMMMt.../....tttttttt....',-4);K.o()}],
+['sockb','h','양말 국그릇',7,'나물','「오늘부터 왜요 금지」 국물 맛이 조금 이상해요',1,K=>{K.m('......WWW......./......ggg......./......WWWW....../..LLLLgggggLLL../..bbbbbbbbbbbb../..bWbbbbbbbbBB../...bbbbbbbbBB.../.....BBBBBB.....',-7);K.o()}],
+['potfl','h','꽃 화분 모자',8,'유자','「하루짜리 악당」 물은 누가 줬을까요',1,K=>{K.m('.....Y.Y.Y....../.....YYYYY....../.....YYOYY....../......YYY......./.......h......../.....g.h.g....../......ghg......./....bbbbbbbbb.../.....BBBBBBB..../.....dBBBBBd....',-10,{cut:[1,14],dup:[1,14]});K.o()}],
+['swirl','f','빙글빙글 눈',6,'나물','「오늘부터 왜요 금지」 왜요를 백 번 들은 눈',2,(K,q)=>{const P=[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[4,3],[4,4],[3,4],[2,4],[1,4],[1,3],[1,2],[2,2]],a=q.e[0]-2;for(const x of[a,Math.max(a+6,q.e[1]-2)]){const y=q.ey-2;K.a(x,y,5,5,'#fff');for(const[i,j]of P)K.a(x+(q.f?4-i:i),y+(q.f?4-j:j),1,1,INK)}}],
+['flour','f','밀가루 범벅',3,'탱자','「하루짜리 악당」 퍽, 하고 맞았어요',1,(K,q)=>{const w=q.w,y=q.ey;for(const[a,b,c,d]of[[1,y-3,5,2],[2,y-4,3,1],[w-5,y-2,4,2],[q.nx-4,q.ny,3,2],[w-4,q.ny-1,3,2]])K.a(a,b,c,d,'#fff');for(const[a,b]of[[2,y-2],[5,y-3],[w-3,y-1],[q.nx-2,q.ny+1],[w-4,q.ny]])K.a(a,b,1,1,'#cfc6e0')}],
+['whis','f','호루라기',5,'탱자','「하루짜리 악당」 삑! 거기 멈추시오',2,(K,q)=>{const x=q.nx+1,y=q.ny+1;K.g(x,y-1,'WMMMMM./MMMMMMM/..MMKMM/..MMMMt/...Mtt.');K.o();if(q.f)for(const[u,v]of[[8,-3],[9,0],[8,3]])K.a(x+u,y+v,2,1,'#fff')}],
+['vcape','n','악당 망토',12,'콩','「하루짜리 악당」 두르면 크하하 웃고 싶어져요',2,(K,q)=>{if(q.lay){K.m('.UUUUUUYYUUUUUU./UUuUUuUUUUuUUuUU',0);return K.o()}K.m('...UUUUYYUUUU.../.....uuYYuu.....',0);K.o()},(K,q)=>{if(q.lay)return;K.m(q.f?'..UUUUUUUUUUUU../.UuUUUUUUUUUUuU./.UuUUUUUUUUUUuU./UuUUUUUUUUUUUuU./UuUUUUUUUUUUUuU./UUUuUUUUUUUUuUU.':'..UUUUUUUUUUUU../.UuUUUUUUUUUUuU./.UuUUUUUUUUUUuU./.UuUUUUUUUUUUUuU/.UuUUUUUUUUUUUuU/.UUuUUUUUUUUuUUU',0);K.o()}],
+['riceb','n','주먹밥 하나',5,'나물','「이건 무슨 줄인가요」 새치기 아니에요, 배달이에요',1,()=>{},null,(K,q)=>{K.g(WHX(q),WHY(q,6),'..WW../.WWWW./.WWWV./WWhhWV/WVhhVV/VVVVVV');K.o()}],
+['bento','n','여섯 개짜리 도시락',8,'나물','「이건 무슨 줄인가요」 한 입씩 돌려요',1,()=>{},null,(K,q)=>{K.g(WHX(q),WHY(q,7),'.W.W.W./WWWWWWW/WhWhWhW/MMMMMMM/tttttttt/tCttCttt/tttttttt'.replace('MMMMMMM','MMMMMMMM'));K.o()}],
+['signn','n','금지 팻말',8,'아기','「오늘부터 왜요 금지」 뭘 금지할지는 마음대로',1,()=>{},null,(K,q)=>{K.g(WHX(q),WHY(q,10)-1,'CCCCCCC/CNNCNNC/CCCCCCC/CBBBBBC/OOOOOOO/...N.../...N.../...N.../...N.../...N...');K.o()}],
+['notev2','n','악당의 수첩',8,'콩','「하루짜리 악당」 오늘도 할 일이 빼곡해요',1,()=>{},null,(K,q)=>{K.g(WHX(q),WHY(q,8),'nNNNNN/nNCCCN/nNBBCN/nNCCCN/nNBBBN/nNCCCN/nNNNNN');K.o()}],
+['wcann','n','꼬마 물뿌리개',8,'유자','「하루짜리 악당」 마지막 할 일에 쓰는 물건',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,8);K.g(x,y,'..tt..../.t..t..M/MMMMM.M./MLMMMM../MLMMt.../Mtttt.../ttttt...');K.o();if(q.f){K.a(x+9,y+2,1,2,'#4a90d8');K.a(x+10,y+5,1,2,'#4a90d8')}else K.a(x+9,y+4,1,2,'#4a90d8')}],
+['bsignn','n','빵집 간판 목걸이',7,'탱자','「하루짜리 악당」 훔친 거 아니에요, 아마도',1,(K,q)=>{const o={cut:[4,11],dup:[5,10]};if(q.lay){K.m('....NNNNNNNN..../....CCOYYOCC....',0,o);return K.o()}K.m('.....N....N...../....NNNNNNNN..../...NCCOYYOCCN.../...NCOYYYYOCN.../...NCCooooCCN.../....NNNNNNNN....',Math.min(0,q.b-7),o);K.o()}]
 ];
 const WMAP=Object.fromEntries(WLIST.map(([id,s,n,p,k,x,a,d,b,c,ny])=>[id,{id,s,n,p,k,x,a,d,b,c,ny}])),WSL={h:'머리',f:'얼굴',n:'몸'},WNY=Date.UTC(2026,11,31,15),wopen=w=>!w.ny||Date.now()>=WNY;
 /* 고양이마다 다른 머리와 목 자리. fl 그림이 왼쪽을 본다, lay 엎드려 있어서 몸이 안 보인다 */
@@ -2677,7 +2692,7 @@ function wim(m,i,nap,o,fr=0,solo){const b=nap?napIm(m):m.im[i];if(!b.width)retur
   /* 털이 어두운지: 눈 옆 털을 본다 */if(F){c.drawImage(b,0,0);const d=c.getImageData(q.fl?W-1-q.hx-q.e[0]-q.ew-1:q.hx+q.e[0]+q.ew+1,q.hy+q.ey-1,1,1).data;q.dark=d[0]+d[1]+d[2]<330;c.clearRect(0,0,v.width,v.height)}
   const go=(w,f,ox,oy,z)=>f(wkit(c,W,q,ox,oy,z,r),{...q,f:fa(w)}),by=q.by+(q.lay&&T?.id==='space'?2:0),body=f=>{c.save();if(!q.lay){c.beginPath();c.rect(0,0,v.width,WY0+H);c.clip()}f();c.restore()};
   if(N?.b)body(()=>go(N,N.b,q.bx,by,q.bz));if(!solo)c.drawImage(b,WX0,WY0);if(N){body(()=>go(N,N.d,q.bx,by,q.bz));if(!solo)c.drawImage(b,0,0,W,q.by,WX0,WY0,W,q.by)}
-  if(F){if(q.man&&!/stache|mono|carrot|plaster|rednose|hotc|snot|bloom|loupe|bubf|rbow/.test(F.id)&&!solo){c.fillStyle='#fff';c.fillRect(WX0+4,WY0+8,11,3)}go(F,F.d,q.hx,q.hy,q.z)}if(T)go(T,T.d,q.hx,q.hy,q.z);if(N?.c)go(N,N.c,q.bx,by,q.bz);
+  if(F){if(q.man&&!/stache|mono|carrot|plaster|rednose|hotc|snot|bloom|loupe|bubf|rbow|whis|flour/.test(F.id)&&!solo){c.fillStyle='#fff';c.fillRect(WX0+4,WY0+8,11,3)}go(F,F.d,q.hx,q.hy,q.z)}if(T)go(T,T.d,q.hx,q.hy,q.z);if(N?.c)go(N,N.c,q.bx,by,q.bz);
   const R={c:v,x:WX0,y:WY0,top:Math.min(0,r.top),foot:q.lay?Math.max(0,r.foot-H+1):0};WC2.set(key,R);return R}
 /* ---- 가진 소품과 차림 ---- */
 let WSV=!ON,WCUR={},WMATE={},WALL=WLIST.map(w=>WMAP[w[0]]).filter(wopen),wst=0;const WORD={h:0,f:1,n:2};
@@ -2706,7 +2721,7 @@ function wrand(){const own=[...ykdone(),...WALL.filter(wmine)],pickW=(s,q)=>{con
 /* ---- 상점의 소품 칸 ---- */
 const wwallet=()=>`<img alt="카드 조각" src="${A.sym.shard}"><b>${BAG.shard.toLocaleString()}</b><p>같은 카드를 또 받으면 생겨요<br>도감에서 새 카드로도 바꿔요</p>`;
 /* 진열대를 나누어 본다: new 새것, h 머리, f 얼굴, n 몸, buy 지금 살 수 있는 것. 새것은 목록 맨 끝의 WNN 가지이므로 새 소품은 늘 맨 끝에 적는다 */
-let WTAB='';const WNN=14,WNEW=new Set(WLIST.slice(-WNN).map(w=>w[0])),WSN={h:'머리에 쓰는 것',f:'얼굴에 쓰는 것',n:'몸에 걸치는 것'},wcan=w=>!wmine(w)&&BAG.shard>=w.p;
+let WTAB='';const WNN=15,WNEW=new Set(WLIST.slice(-WNN).map(w=>w[0])),WSN={h:'머리에 쓰는 것',f:'얼굴에 쓰는 것',n:'몸에 걸치는 것'},wcan=w=>!wmine(w)&&BAG.shard>=w.p;
 function wshop(U){const left=WALL.filter(w=>!wmine(w)),fresh=w=>WNEW.has(w.id);if(!WTAB)WTAB=left.some(fresh)?'new':'h';
   const TF=[['new','새것'],['h','머리'],['f','얼굴'],['n','몸'],['buy','살 수 있는 것']],F=$('wf');
   F.innerHTML=TF.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===WTAB}">${n}</button>`).join('');[...F.children].forEach(b=>b.onclick=()=>{if(WTAB===b.dataset.f)return;WTAB=b.dataset.f;sfx('tap');wshop(U);U.scrollTop=0});
