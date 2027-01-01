@@ -197,7 +197,7 @@ button.main{transition:transform .08s,box-shadow .08s}button.main:active{transfo
 #home h1{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 34px);margin:0;font-weight:400;font-size:20px;line-height:44px;height:44px;padding:0 16px;color:var(--ink);background:#fff;box-shadow:0 0 0 3px var(--ink);pointer-events:none}
 #hs2{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 34px);background:var(--ink);color:#fff}#hw{position:absolute;right:68px;top:calc(env(safe-area-inset-top) + 34px);height:44px;padding:0 14px;background:var(--ink);color:#fff;font-size:14px;display:flex;align-items:center;gap:8px}#hw img{height:28px}
 #lo{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 34px);height:44px;padding:0 14px;background:var(--ink);color:#fff;font-size:14px}[hidden]{display:none!important}#hm2{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#ece8f7;padding:10px 14px;font-size:13px;line-height:1.5;color:#574f75}#hm2>img{height:46px}#hm2 strong{font-weight:400;font-size:15px;color:var(--ink);display:block}#hm2 .n{text-align:center}#hm2 b{display:block;font-weight:400;font-size:20px;color:var(--ink)}
-#hb{position:absolute;background:#fff;color:var(--ink);font-size:13px;line-height:1.4;padding:6px 10px;box-shadow:0 0 0 3px var(--ink);transform:translate(-50%,-100%);display:none;white-space:nowrap}#hb.on{display:block}
+#hb{position:absolute;background:#fff;color:var(--ink);font-size:13px;line-height:1.4;padding:6px 10px;box-shadow:0 0 0 3px var(--ink);pointer-events:none;transform:translate(-50%,-100%);display:none;white-space:nowrap}#hb.on{display:block}
 #hc{border-top:3px solid var(--ink);padding:18px 22px 20px;display:grid;gap:16px}
 #hn{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;text-align:left;background:none;color:inherit;padding:0;width:100%}#hn>img{width:72px;height:93px}
 #hn span{display:grid;gap:6px}#hn small{font-size:13px;color:#6b6386}#hn strong{font-weight:400;font-size:20px;word-break:keep-all}#hn u{justify-self:start;text-decoration:none;background:var(--moon);box-shadow:0 4px 0 #c9942a;padding:9px 14px;font-size:15px}#hn:active u{transform:translateY(3px);box-shadow:0 1px 0 #c9942a}
@@ -2541,7 +2541,7 @@ function rthumb(cv2,id,t){const o=[hg,HV,HH];hg=cv2.getContext('2d');HV=cv2.widt
    소품 하나 = [id, 칸(h 머리 f 얼굴 n 몸), 이름, 조각 값, 입어 보는 고양이, 소개, 움직이는 그림 수, 그리기(K,q)]
    자리: x 0 이 머리 왼쪽 안쪽, y 0 이 귀 끝 줄. n 칸은 y 0 이 턱 바로 아랫줄. 모두 오른쪽을 보는 고양이에 맞춰 그리고, 왼쪽을 보는 고양이는 뒤집는다
    무늬판은 열여섯 칸(-1~14). 아기는 가운데 두 줄을 빼고, 뚱뚱한 고양이는 두 줄을 늘린다 */
-const WC={R:'#cf3a57',D:'#a82a45',P:'#ea6a80',W:'#ffffff',V:'#dcd6ea',G:'#b9b0d0',Y:'#ffd25e',O:'#e09a35',L:'#fff3c4',B:'#4a80c4',b:'#7fb2e8',d:'#2f5a96',K:INK,S:'#c9c3dc',s:'#8f86ad',N:'#b98a5a',n:'#8a5f3c',m:'#6b4630',M:'#8fc4b4',t:'#6aa394',C:'#fff6e4',p:'#f0a0ae',U:'#6d58b4',u:'#4d3d8c',g:'#6fae74',h:'#4c8a5c',T:'#a992e0',o:'#c4791f',a:'#f0953a',c:'#a8b8d0',x:'#66789c'};
+const WC={R:'#cf3a57',D:'#a82a45',P:'#ea6a80',W:'#ffffff',V:'#dcd6ea',G:'#b9b0d0',Y:'#ffd25e',O:'#e09a35',L:'#fff3c4',B:'#4a80c4',b:'#7fb2e8',d:'#2f5a96',K:INK,S:'#c9c3dc',s:'#8f86ad',N:'#b98a5a',n:'#8a5f3c',m:'#6b4630',M:'#8fc4b4',t:'#6aa394',C:'#fff6e4',p:'#f0a0ae',U:'#6d58b4',u:'#4d3d8c',g:'#6fae74',h:'#4c8a5c',T:'#a992e0',o:'#c4791f',a:'#f0953a',c:'#a8b8d0',x:'#66789c',E:'#b4d860',e:'#8cb444',F:'#e8f6b0'};
 /* 손에 든 물건: 몸 바로 옆 칸, 높이가 h 인 물건의 윗줄 */
 const WHX=q=>q.bw-1,WHY=(q,h)=>q.lay?-h+2:q.b-2-h;
 const WLIST=[
@@ -2673,7 +2673,21 @@ const WLIST=[
 ['signn','n','금지 팻말',8,'아기','「오늘부터 왜요 금지」 뭘 금지할지는 마음대로',1,()=>{},null,(K,q)=>{K.g(WHX(q),WHY(q,10)-1,'CCCCCCC/CNNCNNC/CCCCCCC/CBBBBBC/OOOOOOO/...N.../...N.../...N.../...N.../...N...');K.o()}],
 ['notev2','n','악당의 수첩',8,'콩','「하루짜리 악당」 오늘도 할 일이 빼곡해요',1,()=>{},null,(K,q)=>{K.g(WHX(q),WHY(q,8),'nNNNNN/nNCCCN/nNBBCN/nNCCCN/nNBBBN/nNCCCN/nNNNNN');K.o()}],
 ['wcann','n','꼬마 물뿌리개',8,'유자','「하루짜리 악당」 마지막 할 일에 쓰는 물건',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,8);K.g(x,y,'..tt..../.t..t..M/MMMMM.M./MLMMMM../MLMMt.../Mtttt.../ttttt...');K.o();if(q.f){K.a(x+9,y+2,1,2,'#4a90d8');K.a(x+10,y+5,1,2,'#4a90d8')}else K.a(x+9,y+4,1,2,'#4a90d8')}],
-['bsignn','n','빵집 간판 목걸이',7,'탱자','「하루짜리 악당」 훔친 거 아니에요, 아마도',1,(K,q)=>{const o={cut:[4,11],dup:[5,10]};if(q.lay){K.m('....NNNNNNNN..../....CCOYYOCC....',0,o);return K.o()}K.m('.....N....N...../....NNNNNNNN..../...NCCOYYOCCN.../...NCOYYYYOCN.../...NCCooooCCN.../....NNNNNNNN....',Math.min(0,q.b-7),o);K.o()}]
+['bsignn','n','빵집 간판 목걸이',7,'탱자','「하루짜리 악당」 훔친 거 아니에요, 아마도',1,(K,q)=>{const o={cut:[4,11],dup:[5,10]};if(q.lay){K.m('....NNNNNNNN..../....CCOYYOCC....',0,o);return K.o()}K.m('.....N....N...../....NNNNNNNN..../...NCCOYYOCCN.../...NCOYYYYOCN.../...NCCooooCCN.../....NNNNNNNN....',Math.min(0,q.b-7),o);K.o()}],
+['quilth','h','이불 두건',7,'유자','「이불 밖 탐험대」 이러면 이불 밖이 아니에요',1,K=>{K.m('....MMCCYYCC..../..CCMMCCYYCCbb../..YYCCbbCCMMCC../.CYYCCbbCCMMCCY./bbCCMMCCYYCCbbCC/bb............CC/CC............YY/CC............YY/bb............CC',-3);K.o()}],
+['slipph','h','실내화 모자',6,'콩','「이불 밖 탐험대」 섬인 줄 알고 올라탔어요',1,K=>{K.m('........b..b..../.......bb.bb..../......bbbbbbb.../.WWWWWbLbKbbKb../.WKKKWbbbbppbBB./.bbbbbbbbbbbbBB./.CCCCCCCCCCCCCC.',-6);K.o()}],
+['appleh','h','머리 위 풋사과',6,'탱자','「사과 대신 해 드립니다」 떨어뜨리지 않고 걸어 보세요',2,(K,q)=>{K.m('........n......./.......nhh....../.....EEEEEEE..../....EFEEEEEEe.../....EFEEEEEEe.../....EEEEEEEEe.../....EEEEEEEee.../.....EEEEeee....',q.f?-8:-7,{cut:[1,14],dup:[1,14]});K.o()}],
+['cratel','h','사과 상자 모자',8,'탱자','「사과 대신 해 드립니다」 오늘 들어온 풋사과예요',1,K=>{K.m('...h....h...h.../..EEE..EEE.EEE../.EFEEeEFEEEFEEe./.EEEEeEEEeEEEee./.NNNNNNNNNNNNNN./.nNNNNNNNNNNNNn./.mmmmmmmmmmmmmm./.nNNNNNNNNNNNNn.',-7);K.o()}],
+['anth','h','사과 나르는 개미',6,'아기','「사과 대신 해 드립니다」 어디로 가는지는 개미만 알아요',3,(K,q)=>{const x=Math.round(q.w/2)-7+q.f;K.g(x,-8,'..EEE...n..n/.EFEEe...nn./.EEEee..nnnn/nnnn..nnnWKn/nnnnKnnnnWKn/nnnn.nnKnnnn/'+(q.f%2?'n..n.n.n....':'.n.n.nn.....'));K.o()}],
+['nesth','h','까치집 머리',7,'유자','「이불 밖 탐험대」 자고 일어났더니 누가 살아요',1,K=>{K.m('.......bb......./......bbbb....../......bKbbY...../......bWWb....../..N.NnNnNnNNn.../.NnNNnNNnNnNNnN./..nNnNNnNnNNnn../...nnnnnnnnnn...',-6);K.o()}],
+['peakh','h','냉장고 산 봉우리',9,'콩','「이불 밖 탐험대」 꼭대기는 늘 겨울이에요',1,K=>{K.m('.......mYYYY..../.......mYYY...../.......m......../......WWW......./.....WWWWWV...../....cWWVWWVx..../...cccWVcWVxx.../..cccccccccxxx../.cccbcccccccxxx.',-7);K.o()}],
+['drowsy','f','잠이 덜 깬 눈',3,'유자','「이불 밖 탐험대」 오 분만 더, 하는 눈',2,(K,q)=>{for(const e of q.e){const c=K.q(e+q.ew,q.ey-1)||K.q(e-1,q.ey-1);K.a(e,q.ey,q.ew,2,c?`rgb(${c})`:'#fff');K.a(e-1,q.ey+1,q.ew+2,1,q.dark?'#e6dff5':INK)}const x=q.w+1,y=q.f?-3:-1;K.a(x,y,4,1,'#5a78c0');K.a(x+2,y+1,1,1,'#5a78c0');K.a(x+1,y+2,1,1,'#5a78c0');K.a(x,y+3,4,1,'#5a78c0')}],
+['applef','f','풋사과 물기',4,'나물','「사과 대신 해 드립니다」 미안하단 말은 다 먹고 할게요',1,(K,q)=>{K.g(q.nx-2,q.ny+1,'..h../.EEE./EFEEe/EEEEe/.Eee.');K.o()}],
+['quiltc','n','이불 망토',12,'유자','「이불 밖 탐험대」 벗지 않고 다니는 방법이에요',2,(K,q)=>{if(q.lay){K.m('.bCCMMCYYYCCbbC./bbbCMbCCYYbCbbCC',0);return K.o()}K.m('...CMMCYYYCCb.../.....bbYYbb.....',0);K.o()},(K,q)=>{if(q.lay)return;K.m(q.f?'..CCMMCCYYCCbb../.bbCMMCCYYCCbbC./.CbYCCbbCCMMCbY./CbYYCCbbCCMMCbY./bbCCMMCCYYCCbbC./bbCbMMCCYYCCbbC.':'..CCMMCCYYCCbb../.bbCMMCCYYCCbbC./.CbYCCbbCCMMCbY./.CbYCCbbCCMMCCbY/.bbCMMCCYYCCbbbC/.bCbMMCCYYCCbbCC',0);K.o()}],
+['baskn','n','빨래 바구니',7,'콩','「이불 밖 탐험대」 빈 바구니를 보면 조심하세요',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,7);K.g(x,y,'..nnn../.n...n./nWWbbWn/NnNnNnN/nNnNnNn/NnNnNnN/.nNnNn.');K.o()}],
+['cupn','n','줄무늬 컵',7,'나물','「사과 대신 해 드립니다」 아끼는 컵은 꼭 두 손으로',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,6);K.g(x,y,'WWWWW../bbbbbWW/WWWWW.W/bbbbbWW/WWWWW../.VVV...');K.o();for(let i=0;i<2;i++)K.a(x+1+i*2+(q.f?1:0),y-4-i,1,2,'#fff')}],
+['lockn','n','자물쇠 목걸이',8,'탱자','「사과 대신 해 드립니다」 열쇠는 비밀이에요',1,(K,q)=>{const o={cut:[7,8],dup:[5,10]};if(q.lay){K.m('....s.cccc.s..../....YYYKKYYY....',0,o);return K.o()}K.m('....s......s..../.....scccccs..../.....c....c...../....YYYYYYYY..../....YLYKKYYO..../....YYYKKYOO..../....OOOOOOOO....'.replace('.....scccccs....','.....sccccs.....'),Math.min(0,q.b-7),o);K.o()}],
+['apsign','n','사과 가게 팻말',8,'탱자','「사과 대신 해 드립니다」 미안한 분은 줄을 서세요',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,11);K.g(x,y,'CCChCCC/CCEEECC/CEFEEeC/CEEEEeC/CCEeeCC/NNNNNNN/...N.../...N.../...N.../...N.../...N...');K.o()}]
 ];
 const WMAP=Object.fromEntries(WLIST.map(([id,s,n,p,k,x,a,d,b,c,ny])=>[id,{id,s,n,p,k,x,a,d,b,c,ny}])),WSL={h:'머리',f:'얼굴',n:'몸'},WNY=Date.UTC(2026,11,31,15),wopen=w=>!w.ny||Date.now()>=WNY;
 /* 고양이마다 다른 머리와 목 자리. fl 그림이 왼쪽을 본다, lay 엎드려 있어서 몸이 안 보인다 */
@@ -2722,7 +2736,7 @@ function wrand(){const own=[...ykdone(),...WALL.filter(wmine)],pickW=(s,q)=>{con
 /* ---- 상점의 소품 칸 ---- */
 const wwallet=()=>`<img alt="카드 조각" src="${A.sym.shard}"><b>${BAG.shard.toLocaleString()}</b><p>같은 카드를 또 받으면 생겨요<br>도감에서 새 카드로도 바꿔요</p>`;
 /* 진열대를 나누어 본다: new 새것, h 머리, f 얼굴, n 몸, buy 지금 살 수 있는 것. 새것은 목록 맨 끝의 WNN 가지이므로 새 소품은 늘 맨 끝에 적는다 */
-let WTAB='';const WNN=15,WNEW=new Set(WLIST.slice(-WNN).map(w=>w[0])),WSN={h:'머리에 쓰는 것',f:'얼굴에 쓰는 것',n:'몸에 걸치는 것'},wcan=w=>!wmine(w)&&BAG.shard>=w.p;
+let WTAB='';const WNN=14,WNEW=new Set(WLIST.slice(-WNN).map(w=>w[0])),WSN={h:'머리에 쓰는 것',f:'얼굴에 쓰는 것',n:'몸에 걸치는 것'},wcan=w=>!wmine(w)&&BAG.shard>=w.p;
 function wshop(U){const left=WALL.filter(w=>!wmine(w)),fresh=w=>WNEW.has(w.id);if(!WTAB)WTAB=left.some(fresh)?'new':'h';
   const TF=[['new','새것'],['h','머리'],['f','얼굴'],['n','몸'],['buy','살 수 있는 것']],F=$('wf');
   F.innerHTML=TF.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===WTAB}">${n}</button>`).join('');[...F.children].forEach(b=>b.onclick=()=>{if(WTAB===b.dataset.f)return;WTAB=b.dataset.f;sfx('tap');wshop(U);U.scrollTop=0});
@@ -4225,7 +4239,9 @@ function room(t,d){const F=FLR();ROOM[VISIT?(ROOM[HOSTS?.room]?HOSTS.room:'study
 /* 고른 고양이의 테두리 */const htint=r=>{if(r.t)return r.t;const v=document.createElement('canvas'),q=v.getContext('2d');v.width=r.c.width;v.height=r.c.height;q.drawImage(r.c,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#ffd25e';q.fillRect(0,0,v.width,v.height);return r.t=v};
 /* ---- 손가락 ---- */
 let DRAG=null;const hat=e=>{const r=hm.getBoundingClientRect();return[(e.clientX-r.left)/3,(e.clientY-r.top)/3]},hhit=(x,y,p=3)=>[...mob].sort((a,b)=>(b===PICK)-(a===PICK)||b.y-a.y).find(m=>m.b&&x>m.b[0]-p&&x<m.b[0]+m.b[2]+p&&y>m.b[1]-p&&y<m.b[1]+m.b[3]+p);
-function hsay(m,s){const b=$('hb');b.textContent=s;b.classList.add('on');const w=b.offsetWidth/2+6;b.style.left=Math.max(w,Math.min($('hs').clientWidth-w,(m.b[0]+m.b[2]/2)*3))+'px';b.style.top=Math.max(b.offsetHeight+4,m.b[1]*3-22)+'px';hbT=1.8}
+function hsay(m,s){const b=$('hb');b.textContent=s;b.classList.add('on');const w=b.offsetWidth/2+6;b.style.left=Math.max(w,Math.min($('hs').clientWidth-w,(m.b[0]+m.b[2]/2)*3))+'px';b.style.top=Math.max(b.offsetHeight+4,m.b[1]*3-22)+'px';hbT=1.8;hbfix()}
+/* 말풍선이 사진관 단추를 가리면 단추 아래로 내린다 */
+function hbfix(){const b=$('hb'),A=$('hct').getBoundingClientRect(),B=b.getBoundingClientRect();if(A.width&&A.left-4<B.right&&A.right+4>B.left&&A.top-4<B.bottom&&A.bottom+4>B.top)b.style.top=parseFloat(b.style.top)+A.bottom+8-B.top+'px'}
 hm.onclick=e=>{if(DECO)return;if(nyhit(...hat(e)))return nytap(true);if(nhit(...hat(e)))return notes();const m=hhit(...hat(e));if(!m)return thit(...hat(e))?ttap():ehit(...hat(e))&&etap();const z=m.p===2&&!m.me;if(!z){m.hop=1;m.go=0;m.t=2}m.me?sfx(m.nm==='달님'?'moon':'gang'):m.w>0?SND.name(m.nm):SND.cat({a:m.a});
   hsay(m,z?'새근새근…':m.guest?'놀러 왔어요!':VISIT&&m.me?'어서 와!':{콩:'체통을 지키게.',나물:'일단 먹고 하자!',탱자:'수상한데.',유자:'느낌이 왔어!',아기:'나도 데려가!',달님:'다들 밥은 먹었어?',갱순:'이번엔 진짜다!'}[m.nm]||m.nm);const r=hm.getBoundingClientRect(),a=$('app').getBoundingClientRect();burst(r.left-a.left+(m.b[0]+m.b[2]/2)*3,r.top-a.top+m.b[1]*3,7,{up:1,v:130,g:60,l:1,s:'heart',c:['#cf3a57','#ff8fa6']})};
 hm.onpointerdown=e=>{if(!DECO||DRAG)return;const[x,y]=hat(e),m=hhit(x,y,5);if(!m){if(DTAB==='소품')return;PICK=null;return dsel()}e.preventDefault();PICK=m;DRAG={m,id:e.pointerId,ox:m.x-x,oy:FLR()+5+m.y*(HH-FLR()-6)-y,from:hpack(),mv:0};try{hm.setPointerCapture(e.pointerId)}catch(z){}sfx('tap');dsel()};
@@ -4294,7 +4310,7 @@ const ncar=()=>{const L=NSV&&!DECO&&!VISIT&&nnew();if(!L||!L.length)return null;
 const NSP=['KKKKKKKKKKK','KWWWWWWWWWK','KSWWWWWWWSK','KWSWWRWWSWK','KWWSRRRSWWK','KWWWWRWWWWK','KWWWWWWWWWK','KKKKKKKKKKK'];
 function nscene(t){const m=NCAR=ncar();if(!m||!m.b)return;const x=Math.max(2,Math.min(HV-13,Math.round(m.b[0]+m.b[2]/2-5))),y=Math.max(2,m.b[1]-11+(calm?0:Math.round(Math.sin(t*3.2)*1.4)));NSP.forEach((r,j)=>[...r].forEach((c,i)=>hr(x+i,y+j,1,1,c==='K'?INK:c==='W'?'#fff6dc':c==='S'?'#e3b94f':'#cf3a57')));m.nt=[x,y]}
 const nhit=(x,y)=>NCAR&&NCAR.nt&&nnew().length&&(x>NCAR.nt[0]-3&&x<NCAR.nt[0]+14&&y>NCAR.nt[1]-3&&y<NCAR.nt[1]+11||hhit(x,y)===NCAR);
-function nhello(){setTimeout(()=>{const m=ncar();if(on('home')&&m?.b&&!$('ex').classList.contains('on')){m.hop=1;hsay(m,`${nyou()}이 보낸 쪽지야!`);/* 봉투를 가리지 않게 그 위에 */const b=$('hb');b.style.top=Math.max(b.offsetHeight+4,m.b[1]*3-56)+'px'}},900)}
+function nhello(){setTimeout(()=>{const m=ncar();if(on('home')&&m?.b&&!$('ex').classList.contains('on')){m.hop=1;hsay(m,`${nyou()}이 보낸 쪽지야!`);/* 봉투를 가리지 않게 그 위에 */const b=$('hb');b.style.top=Math.max(b.offsetHeight+4,m.b[1]*3-56)+'px';hbfix()}},900)}
 /* 쪽지함 */
 function notes(to){if(on('nw'))$('nb').blur();ndraw();show('note');if(!to)$('nl').scrollTop=0;npoll(true)}
 function ndraw(){const y=$('nl').scrollTop,n=nnew().length;$('nc').textContent=n?`안 뜯은 쪽지 ${n}장`:'';
