@@ -2717,7 +2717,22 @@ const WLIST=[
 ['dingn','n','버스 벨',6,'유자','「누가 자꾸 벨을 눌러요」 누르면 띵동, 계속 누르고 싶어요',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,9);K.g(x,y,q.f?'VVVVVVV/VKKKKKV/VKLLLKV/VKLLLKV/VKLLLKV/VKKKKKV/VVVVVVV/VGGVGGV/VVVVVVV':'VVVVVVV/VKKKKKV/VKYYYKV/VKYYYKV/VKOOOKV/VKKKKKV/VVVVVVV/VGGVGGV/VVVVVVV');K.o()}],
 ['ikeyn','n','여관 열쇠',7,'탱자','「별 하나 드립니다」 방은 아주 많이 비어 있대요',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,11);K.g(x,y,'.YYYY./YL..YO/Y....O/YY..OO/.YYOO./..YO../..YO../..YOO./..YO../..YOO./..YO..');K.o()}],
 ['starbn','n','별점 수첩',8,'탱자','「별 하나 드립니다」 다섯 개는 준 적 없거든',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,10);K.g(x,y,'dBBBBBBB/dBBBYBBB/dBBYYYBB/dBYYYYYB/dBBYYYBB/dBBYBYBB/dBBBBBBB/dBWWWWBB/dBBBBBBB/VWWWWWWW');K.o()}],
-['lampn','n','한밤의 등불',9,'탱자','「별 하나 드립니다」 툭탁 소리를 따라가 봤어요',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,10);K.g(x,y,'..xxx../.x...x./xxxxxxx/.YLLLY./.YLaLY./.YLaLY./.YLOLY./.YLLLY./xxxxxxx/.xxxxx.');K.o();K.a(x+3,y+4+q.f,1,1,'#fff3c4')}]
+['lampn','n','한밤의 등불',9,'탱자','「별 하나 드립니다」 툭탁 소리를 따라가 봤어요',2,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,10);K.g(x,y,'..xxx../.x...x./xxxxxxx/.YLLLY./.YLaLY./.YLaLY./.YLOLY./.YLLLY./xxxxxxx/.xxxxx.');K.o();K.a(x+3,y+4+q.f,1,1,'#fff3c4')}],
+['shadh','h','구르는 그림자',8,'콩','「그림자는 체통이 없다」 나는 얌전히 있었소, 정말이오',4,(K,q)=>{K.g((q.w>>1)-4+[0,1,0,-1][q.f],-8,['u......u/uu....uu/uuuuuuuu/uuWuuWuu/uuuuuuuu/uuuuuuuu/.uuuuuu./........','..uuuuuu/.uuuuuu./.uuuWu../.uuuuu../.uuuuu../.uuuWu../.uuuuuu./..uuuuuu','......../.uuuuuu./uuuuuuuu/uuuuuuuu/uuWuuWuu/uuuuuuuu/uu....uu/u......u','uuuuuu../.uuuuuu./..uWuuu./..uuuuu./..uuuuu./..uWuuu./.uuuuuu./uuuuuu..'][q.f]);K.o()}],
+['kiteh','h','웃는 마름모 연',9,'유자','「바람이 병에 들었다」 느낌이 왔어, 오늘은 뜬다',2,(K,q)=>{K.g((q.w>>1)-4,-14+q.f,'....Y..../...YYM.../..YYYMM../.YKYYMKM./YYYYYMMMM/.MMMKYYY./..MMMYY../...MMY.../....M....'+(q.f?'/..aaK..../....KTT../....K....':'/....Kaa../..TTK..../....K....'));K.o()}],
+['buckh','h','걸레 얹은 양동이',7,'탱자','「낙서 금지거든」 박박 지우다 머리에 썼거든',1,K=>{K.m('....xxxxxYYYY.../...xccccYYLYYY../...cWccccYLLYY../...cWccccYYYYY../..ccWccccYYLLYc./..cccccccYYYYYc./..cccccccYcYYcc./.ssssssssssssss.',-6);K.o()}],
+['clochh','h','반짝 접시 뚜껑',8,'나물','「마지막 한 조각」 열면 없을지도 몰라요',1,K=>{K.m('......YYYY....../.....cccccc...../...cccccccccc.../..ccWWccccccxc../..cWccccccccxc../.ccWccccccccxcc./.cccccccccccxcc./.cccccccccccxcc./WWWWWWWWWWWWWWWW/.VVVVVVVVVVVVVV.',-7);K.o()}],
+['castlh','h','남은 카스텔라',7,'나물','「마지막 한 조각」 난 배불러, 네가 먹어',1,K=>{K.m('...nnnnnnnnnn.../...NNNNNNNNNN.../...YYLYYYYYYY.../...YYYYYYLYYY.../...YLYYYYYYLY.../...YYYYLYYYYY.../...JJJJJJJJJJ.../WWWWWWWWWWWWWWWW/.VVVVVVVVVVVVVV.',-7);K.o()}],
+['yawnh','h','하품 구름',10,'아기','「하품이 옮았어요」 보고 있으면 옮을걸요',2,(K,q)=>{K.m('.....WWWW......./...WWWWWWWW...../..WWWWWWWWWWWW../.WWWWWWWWWWWWWW./.WWKKWWWWWWKKWW./WWWWWWWWWWWWWWWW/WWpWWWWKKWWWWpWW/'+(q.f?'WWWWWWWKKWWWWWWW':'WWWWWWWWWWWWWWWW')+'/.VVVVVVVVVVVVVV.',q.f?-12:-11,{cut:[1,14],dup:[1,14]});K.o()}],
+['toqueh','h','졸린 빵집 모자',6,'아기','「하품이 옮았어요」 반죽에 기대면 푹신해요',1,K=>{K.m('....WWWWWWWW..../..WWWWWWWWWWWW../..WWVWWWWWWVWW../..WWVWWWWWWVWW../...WVWWWWWWVW.../....WWWWWWWW..../....VVVVVVVV..../....WKKWWKKW..../....WWWWWWWW....',-7,{cut:[1,14],dup:[1,14]});K.o()}],
+['ytonf','f','노란 분필 혀',4,'나물','「낙서 금지거든」 치즈인 줄 알았지 뭐예요',2,(K,q)=>{K.g(q.nx-1,q.ny+1,q.f?'YYY/YOY/YOY/YYY':'YYY/YOY/YYY');K.o()}],
+['yawnf','f','하아암 입',4,'아기','「하품이 옮았어요」 처음 한 사람만 개운하대요',2,(K,q)=>{const x=q.nx,y=q.ny,h=4+q.f;K.a(x-2,y,6,h+1,INK);K.a(x-1,y+1,4,h-1,'#a82a45');K.a(x,y+h-1,2,1,'#f0a0ae')}],
+['pegf','f','코 위의 빨래집게',3,'아기','「하품이 옮았어요」 빨래집게도 꾸벅꾸벅 졸아요',1,(K,q)=>{K.g(q.nx-1,q.ny-4,'JJJ/JjJ/xxx/JjJ/J.J');K.o()}],
+['scissn','n','꼬마 가위',6,'콩','「그림자는 체통이 없다」 그림자 말고 종이만 잘라요',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,10);K.g(x,y,'c.....c/cc...cc/.cc.cc./..ccc../...x.../..BBB../.BB.BB./BB.B.BB/B..B..B/BBB.BBB');K.o()}],
+['flown','n','병문안 꽃다발',7,'콩','「바람이 병에 들었다」 점잖게 골라 온 꽃이라오',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,10);K.g(x,y,'.YY.TT../YYYYTTT./YOYWTUT./.YWWWTa./.hWOWaaa/..hWhaOa/...MMMa./...MMM../..tMMMt./...hhh..');K.o()}],
+['chalkn','n','노란 분필',5,'탱자','「낙서 금지거든」 낙서하려는 거 아니거든',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,9);K.g(x,y,'.LLL./LYYYO/LYYYO/LYYYO/LYYYO/BBBBB/BWWWB/BBBBB/BBBBB');K.o()}],
+['stixn','n','기다란 젓가락',6,'나물','「마지막 한 조각」 한밤에 쑥 나온 그 젓가락',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,13);K.g(x,y,'...W.../..WVW../.WWVWW./cWWWWWc/cVVVVVc/.c...c./.c...c./..c.c../..c.c../..c.c../..c.c../..x.x../..x.x..');K.o()}],
+['gimbn','n','김밥 꼬투리',5,'나물','「마지막 한 조각」 꼬투리가 제일 맛있는데',1,()=>{},null,(K,q)=>{const x=WHX(q),y=WHY(q,8);K.g(x,y,'..KKKK../.KWWWWK./KWWYgWWK/KWaYggWK/KWaaYYWK/KWWagWWK/.KWWWWK./..KKKK..');K.o()}]
 ];
 const WMAP=Object.fromEntries(WLIST.map(([id,s,n,p,k,x,a,d,b,c,ny])=>[id,{id,s,n,p,k,x,a,d,b,c,ny}])),WSL={h:'머리',f:'얼굴',n:'몸'},WNY=Date.UTC(2026,11,31,15),wopen=w=>!w.ny||Date.now()>=WNY;
 /* 고양이마다 다른 머리와 목 자리. fl 그림이 왼쪽을 본다, lay 엎드려 있어서 몸이 안 보인다 */
@@ -2737,7 +2752,7 @@ function wim(m,i,nap,o,fr=0,solo){const b=nap?napIm(m):m.im[i];if(!b.width)retur
   /* 털이 어두운지: 눈 옆 털을 본다 */if(F){c.drawImage(b,0,0);const d=c.getImageData(q.fl?W-1-q.hx-q.e[0]-q.ew-1:q.hx+q.e[0]+q.ew+1,q.hy+q.ey-1,1,1).data;q.dark=d[0]+d[1]+d[2]<330;c.clearRect(0,0,v.width,v.height)}
   const go=(w,f,ox,oy,z)=>f(wkit(c,W,q,ox,oy,z,r),{...q,f:fa(w)}),by=q.by+(q.lay&&T?.id==='space'?2:0),body=f=>{c.save();if(!q.lay){c.beginPath();c.rect(0,0,v.width,WY0+H);c.clip()}f();c.restore()};
   if(N?.b)body(()=>go(N,N.b,q.bx,by,q.bz));if(!solo)c.drawImage(b,WX0,WY0);if(N){body(()=>go(N,N.d,q.bx,by,q.bz));if(!solo)c.drawImage(b,0,0,W,q.by,WX0,WY0,W,q.by)}
-  if(F){if(q.man&&!/stache|mono|carrot|plaster|rednose|hotc|snot|bloom|loupe|bubf|rbow|whis|flour|applef|crumf|mlem|gapf|soupf|saltf|cheekf/.test(F.id)&&!solo){c.fillStyle='#fff';c.fillRect(WX0+4,WY0+8,11,3)}go(F,F.d,q.hx,q.hy,q.z)}if(T)go(T,T.d,q.hx,q.hy,q.z);if(N?.c)go(N,N.c,q.bx,by,q.bz);
+  if(F){if(q.man&&!/stache|mono|carrot|plaster|rednose|hotc|snot|bloom|loupe|bubf|rbow|whis|flour|applef|crumf|mlem|gapf|soupf|saltf|cheekf|ytonf|yawnf|pegf/.test(F.id)&&!solo){c.fillStyle='#fff';c.fillRect(WX0+4,WY0+8,11,3)}go(F,F.d,q.hx,q.hy,q.z)}if(T)go(T,T.d,q.hx,q.hy,q.z);if(N?.c)go(N,N.c,q.bx,by,q.bz);
   const R={c:v,x:WX0,y:WY0,top:Math.min(0,r.top),foot:q.lay?Math.max(0,r.foot-H+1):0};WC2.set(key,R);return R}
 /* ---- 가진 소품과 차림 ---- */
 let WSV=!ON,WCUR={},WMATE={},WALL=WLIST.map(w=>WMAP[w[0]]).filter(wopen),wst=0;const WORD={h:0,f:1,n:2};
